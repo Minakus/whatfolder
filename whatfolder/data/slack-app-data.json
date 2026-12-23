@@ -1,0 +1,24 @@
+{
+  "id": "slack-app-data",
+  "program": "Slack",
+  "title": "Slack app data",
+  "paths": {
+    "windows": [
+      "%APPDATA%\\Slack"
+    ],
+    "macos": [
+      "~/Library/Application Support/Slack",
+      "~/Library/Containers/com.tinyspeck.slackmacgap/Data/Library/Application Support/Slack"
+    ],
+    "linux": [
+      "~/.config/Slack"
+    ]
+  },
+  "holds": "Slack's local data on this computer, including its cache and your app state.",
+  "if_deleted": "Expect to sign in to your workspaces again and redo app preferences.",
+  "verdict": "you lose settings",
+  "clean": "Slack app: Help > Troubleshooting > Clear Cache and Restart",
+  "source": "https://slack.com/help/articles/360048367814-Update-the-Slack-desktop-app",
+  "quote": "Type %AppData% and press Enter. Delete the Slack folder that launches.",
+  "checked": "2026-12-23"
+}

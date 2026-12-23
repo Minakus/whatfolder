@@ -1,0 +1,20 @@
+{
+  "id": "android-sdk",
+  "program": "Android Studio",
+  "title": "Android SDK",
+  "paths": {
+    "windows": [
+      "%LOCALAPPDATA%\\Android\\Sdk"
+    ],
+    "macos": [
+      "~/Library/Android/sdk"
+    ]
+  },
+  "holds": "Android platforms, build tools, emulator system images and other packages you installed, plus accepted licences.",
+  "if_deleted": "Android builds and emulators stop working until you install the same packages and accept the licences again.",
+  "verdict": "you lose settings",
+  "clean": "Uninstall packages in Android Studio's SDK Manager, or run 'sdkmanager --uninstall <package>'.",
+  "source": "https://developer.android.com/studio/intro/studio-config",
+  "quote": "To avoid downloading the SDK again, copy the existing SDK",
+  "checked": "2026-12-23"
+}

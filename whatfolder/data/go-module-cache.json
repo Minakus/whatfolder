@@ -1,0 +1,23 @@
+{
+  "id": "go-module-cache",
+  "program": "Go",
+  "title": "Go module cache",
+  "paths": {
+    "windows": [
+      "%USERPROFILE%\\go\\pkg\\mod"
+    ],
+    "macos": [
+      "~/go/pkg/mod"
+    ],
+    "linux": [
+      "~/go/pkg/mod"
+    ]
+  },
+  "holds": "Source code of the modules your Go projects depend on. The files are deliberately read-only.",
+  "if_deleted": "Go downloads the modules again when a build needs them.",
+  "verdict": "rebuilds itself",
+  "clean": "go clean -modcache",
+  "source": "https://go.dev/ref/mod",
+  "quote": "The module cache is the directory where the go command stores downloaded module files.",
+  "checked": "2026-12-23"
+}

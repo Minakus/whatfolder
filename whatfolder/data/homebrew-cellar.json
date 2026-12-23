@@ -1,0 +1,21 @@
+{
+  "id": "homebrew-cellar",
+  "program": "Homebrew",
+  "title": "Homebrew Cellar (installed programs)",
+  "paths": {
+    "macos": [
+      "/opt/homebrew/Cellar",
+      "/usr/local/Cellar"
+    ],
+    "linux": [
+      "/home/linuxbrew/.linuxbrew/Cellar"
+    ]
+  },
+  "holds": "Not a download cache: these are the programs you installed with Homebrew.",
+  "if_deleted": "Those programs stop working and Homebrew's links to them break. Uninstall through brew instead.",
+  "verdict": "do not touch",
+  "clean": "'brew uninstall <name>' removes a program; 'brew cleanup' removes old versions and outdated downloads.",
+  "source": "https://docs.brew.sh/Formula-Cookbook",
+  "quote": "Homebrew installs formulae to the Cellar at $(brew --cellar) and then symlinks",
+  "checked": "2026-12-23"
+}

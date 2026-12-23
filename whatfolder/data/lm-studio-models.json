@@ -1,0 +1,22 @@
+{
+  "id": "lm-studio-models",
+  "program": "LM Studio",
+  "title": "LM Studio models",
+  "paths": {
+    "windows": [
+      "%USERPROFILE%\\.lmstudio\\models"
+    ],
+    "macos": [
+      "~/.lmstudio/models"
+    ],
+    "linux": [
+      "~/.lmstudio/models"
+    ]
+  },
+  "holds": "AI model files downloaded in LM Studio or added by hand.",
+  "if_deleted": "Downloaded models must be fetched again. Files you imported or placed there yourself may exist nowhere else.",
+  "verdict": "you lose data",
+  "source": "https://raw.githubusercontent.com/lmstudio-ai/docs/main/0_app/5_advanced/import-model.md",
+  "quote": "models you've downloaded outside of LM Studio by placing them in the expected",
+  "checked": "2026-12-23"
+}

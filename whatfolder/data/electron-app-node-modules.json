@@ -1,0 +1,22 @@
+{
+  "id": "electron-app-node-modules",
+  "program": "Electron apps",
+  "title": "node_modules inside a desktop app",
+  "paths": {
+    "windows": [
+      "**\\resources\\app\\node_modules"
+    ],
+    "macos": [
+      "**/resources/app/node_modules"
+    ],
+    "linux": [
+      "**/resources/app/node_modules"
+    ]
+  },
+  "holds": "Program code that an installed desktop app built with Electron needs in order to run.",
+  "if_deleted": "The app can fail to start or lose features, and you would have to reinstall it.",
+  "verdict": "do not touch",
+  "source": "https://www.electronjs.org/docs/latest/tutorial/application-distribution",
+  "quote": "app should be named app and placed in Electron's resources directory",
+  "checked": "2026-12-23"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "amd-shader-cache",
+  "program": "AMD graphics driver",
+  "title": "AMD shader cache",
+  "paths": {
+    "windows": [
+      "%LOCALAPPDATA%\\AMD\\DxCache",
+      "%LOCALAPPDATA%\\AMD\\GLCache",
+      "%LOCALAPPDATA%\\AMD\\VkCache"
+    ]
+  },
+  "holds": "Compiled game shaders saved by the AMD driver so games load faster.",
+  "if_deleted": "Shaders are generated again when needed, so games may load slower or stutter the first time.",
+  "verdict": "rebuilds itself",
+  "clean": "AMD Software: Adrenalin Edition > Global Graphics > Advanced > Reset Shader Cache",
+  "source": "https://www.amd.com/en/resources/support-articles/faqs/DH3-012.html",
+  "quote": "Reset Shader Cache can be used to delete all stored shader cache files.",
+  "checked": "2026-12-23"
+}

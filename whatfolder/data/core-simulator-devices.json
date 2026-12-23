@@ -1,0 +1,16 @@
+{
+  "id": "core-simulator-devices",
+  "program": "Apple Simulator",
+  "title": "iOS Simulator devices",
+  "paths": {
+    "macos": [
+      "~/Library/Developer/CoreSimulator/Devices"
+    ]
+  },
+  "holds": "Your simulated iPhones, iPads and other devices, with the apps installed in them and their data.",
+  "if_deleted": "The simulated devices lose their apps and data, including anything you only saved there.",
+  "verdict": "you lose data",
+  "source": "https://developer.apple.com/library/archive/technotes/tn2350/_index.html",
+  "quote": "go to ~/Library/Developer/CoreSimulator/Devices folder on your Mac to find the store file",
+  "checked": "2026-12-23"
+}

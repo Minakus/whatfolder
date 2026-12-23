@@ -1,0 +1,22 @@
+{
+  "id": "huggingface-home",
+  "program": "Hugging Face",
+  "title": "Hugging Face home folder",
+  "paths": {
+    "windows": [
+      "%USERPROFILE%\\.cache\\huggingface"
+    ],
+    "macos": [
+      "~/.cache/huggingface"
+    ],
+    "linux": [
+      "~/.cache/huggingface"
+    ]
+  },
+  "holds": "Not just a cache: your Hugging Face login token, downloaded models and datasets, and data some libraries record locally, such as LeRobot robot datasets and calibration.",
+  "if_deleted": "You are logged out and downloads start over. Recordings or other local data that you never uploaded are gone.",
+  "verdict": "you lose data",
+  "source": "https://huggingface.co/docs/lerobot/il_robots",
+  "quote": "your dataset is stored in this folder: ~/.cache/huggingface/lerobot",
+  "checked": "2026-12-23"
+}

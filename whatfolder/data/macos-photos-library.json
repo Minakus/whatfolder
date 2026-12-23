@@ -1,0 +1,16 @@
+{
+  "id": "macos-photos-library",
+  "program": "Photos (macOS)",
+  "title": "Photos library",
+  "paths": {
+    "macos": [
+      "~/Pictures/Photos Library*"
+    ]
+  },
+  "holds": "Your photos and videos in the Apple Photos app, with albums and edits.",
+  "if_deleted": "The photos and videos in the library are gone unless you have them in iCloud Photos or a backup.",
+  "verdict": "you lose data",
+  "source": "https://support.apple.com/en-us/108345",
+  "quote": "By default, Photos Library is stored in the Pictures folder of your home folder.",
+  "checked": "2026-12-23"
+}

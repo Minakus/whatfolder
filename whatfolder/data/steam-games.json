@@ -1,0 +1,17 @@
+{
+  "id": "steam-games",
+  "program": "Steam",
+  "title": "Installed Steam games",
+  "paths": {
+    "windows": [
+      "%PROGRAMFILES(X86)%\\Steam\\steamapps\\common",
+      "**/steamapps/common"
+    ]
+  },
+  "holds": "The games you installed through Steam. Some games also keep saves, settings or mods inside their own folder.",
+  "if_deleted": "Games must be downloaded again. Saves, settings or mods stored only here, and not in Steam Cloud, are gone.",
+  "verdict": "you lose data",
+  "source": "https://help.steampowered.com/en/faqs/view/4BD4-4528-6B2E-8327",
+  "quote": "downloaded game content, settings, and any saved games that might be stored there",
+  "checked": "2026-12-23"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "visual-studio-packages",
+  "program": "Visual Studio",
+  "title": "Visual Studio package cache",
+  "paths": {
+    "windows": [
+      "%PROGRAMDATA%\\Microsoft\\VisualStudio\\Packages"
+    ]
+  },
+  "holds": "Installation packages kept so Visual Studio and related products can be repaired without internet. The Visual Studio Installer manages this folder.",
+  "if_deleted": "Offline repair no longer works, and removing files by hand behind the installer's back may upset it. Use the installer's own option instead.",
+  "verdict": "do not touch",
+  "clean": "\"%ProgramFiles(x86)%\\Microsoft Visual Studio\\Installer\\vs_installer.exe\" --nocache",
+  "source": "https://learn.microsoft.com/en-us/visualstudio/install/disable-or-move-the-package-cache",
+  "quote": "You need these packages to repair Visual Studio or other related products",
+  "checked": "2026-12-23"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "poetry-cache",
+  "program": "Poetry",
+  "title": "Poetry cache and virtual environments",
+  "paths": {
+    "windows": [
+      "%LOCALAPPDATA%\\pypoetry\\Cache"
+    ],
+    "macos": [
+      "~/Library/Caches/pypoetry"
+    ],
+    "linux": [
+      "~/.cache/pypoetry"
+    ]
+  },
+  "holds": "Downloaded packages, and by default also the virtual environments of your Poetry projects.",
+  "if_deleted": "Packages are downloaded again, but the virtual environments are gone and each project needs 'poetry install' again. The clean command below leaves the environments alone.",
+  "verdict": "you lose settings",
+  "clean": "poetry cache clear --all",
+  "source": "https://python-poetry.org/docs/configuration/",
+  "quote": "by default will create a virtual environment under {cache-dir}/virtualenvs",
+  "checked": "2026-12-23"
+}

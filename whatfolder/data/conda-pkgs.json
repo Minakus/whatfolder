@@ -1,0 +1,29 @@
+{
+  "id": "conda-pkgs",
+  "program": "conda",
+  "title": "conda package cache",
+  "paths": {
+    "windows": [
+      "%USERPROFILE%\\anaconda3\\pkgs",
+      "%USERPROFILE%\\miniconda3\\pkgs",
+      "%USERPROFILE%\\miniforge3\\pkgs"
+    ],
+    "macos": [
+      "~/anaconda3/pkgs",
+      "~/miniconda3/pkgs",
+      "~/miniforge3/pkgs"
+    ],
+    "linux": [
+      "~/anaconda3/pkgs",
+      "~/miniconda3/pkgs",
+      "~/miniforge3/pkgs"
+    ]
+  },
+  "holds": "Downloaded and unpacked packages that conda links into your environments.",
+  "if_deleted": "Environments that link to these files through symlinks stop working. Let conda decide which packages are unused.",
+  "verdict": "do not touch",
+  "clean": "conda clean --packages",
+  "source": "https://docs.conda.io/projects/conda/en/stable/commands/clean.html",
+  "quote": "This will break environments with packages installed using symlinks back to the package cache.",
+  "checked": "2026-12-23"
+}

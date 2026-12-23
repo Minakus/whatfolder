@@ -1,0 +1,23 @@
+{
+  "id": "npm-cache",
+  "program": "npm",
+  "title": "npm download cache",
+  "paths": {
+    "windows": [
+      "%LOCALAPPDATA%\\npm-cache"
+    ],
+    "macos": [
+      "~/.npm"
+    ],
+    "linux": [
+      "~/.npm"
+    ]
+  },
+  "holds": "Copies of packages npm has downloaded, npx run environments and logs.",
+  "if_deleted": "npm downloads packages again when it needs them. Installs are slower once, and offline installs stop working until then.",
+  "verdict": "rebuilds itself",
+  "clean": "npm cache clean --force",
+  "source": "https://docs.npmjs.com/cli/v11/commands/npm-cache",
+  "quote": "it should never be necessary to clear the cache for any reason",
+  "checked": "2026-12-23"
+}

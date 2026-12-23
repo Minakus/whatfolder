@@ -1,0 +1,22 @@
+{
+  "id": "cargo-registry",
+  "program": "Cargo",
+  "title": "Cargo registry (downloaded Rust crates)",
+  "paths": {
+    "windows": [
+      "%USERPROFILE%\\.cargo\\registry"
+    ],
+    "macos": [
+      "~/.cargo/registry"
+    ],
+    "linux": [
+      "~/.cargo/registry"
+    ]
+  },
+  "holds": "The index of available Rust packages, their downloaded archives and the unpacked source code.",
+  "if_deleted": "Cargo downloads or unpacks them again when a build needs them.",
+  "verdict": "rebuilds itself",
+  "source": "https://doc.rust-lang.org/cargo/guide/cargo-home.html",
+  "quote": "remove any part of the cache and Cargo will do its best to restore",
+  "checked": "2026-12-23"
+}

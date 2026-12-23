@@ -1,0 +1,17 @@
+{
+  "id": "snap-user-data",
+  "program": "Snap",
+  "title": "Snap app data",
+  "paths": {
+    "linux": [
+      "~/snap"
+    ]
+  },
+  "holds": "Each snap app's personal data and settings, including older per-version copies.",
+  "if_deleted": "Apps lose their settings, logins and any files they stored only here.",
+  "verdict": "you lose data",
+  "clean": "sudo snap remove <snap-name>",
+  "source": "https://snapcraft.io/docs/reference/administration/data-locations/",
+  "quote": "This contains any user data that the snap writes to its own home.",
+  "checked": "2026-12-23"
+}

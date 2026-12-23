@@ -1,0 +1,17 @@
+{
+  "id": "windows-old",
+  "program": "Windows",
+  "title": "Previous Windows installation (Windows.old)",
+  "paths": {
+    "windows": [
+      "C:\\Windows.old"
+    ]
+  },
+  "holds": "Your previous version of Windows, kept after an upgrade. It can also still hold old personal files.",
+  "if_deleted": "You can no longer go back to the previous version of Windows, and this cannot be undone. Old files that exist only in here are gone.",
+  "verdict": "you lose data",
+  "clean": "Settings > System > Storage > Temporary files > Previous version of Windows > Remove files",
+  "source": "https://support.microsoft.com/en-us/windows/delete-your-previous-version-of-windows-f8b26680-e083-c710-b757-7567d69dbb74",
+  "quote": "If you delete your previous version of Windows, this can't be undone",
+  "checked": "2026-12-23"
+}

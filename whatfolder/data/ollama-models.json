@@ -1,0 +1,23 @@
+{
+  "id": "ollama-models",
+  "program": "Ollama",
+  "title": "Ollama models",
+  "paths": {
+    "windows": [
+      "%USERPROFILE%\\.ollama\\models"
+    ],
+    "macos": [
+      "~/.ollama/models"
+    ],
+    "linux": [
+      "/usr/share/ollama/.ollama/models"
+    ]
+  },
+  "holds": "AI models you pulled with Ollama, plus any you created or imported yourself.",
+  "if_deleted": "Pulled models must be downloaded again. Models you built or imported yourself may not be recoverable.",
+  "verdict": "you lose data",
+  "clean": "'ollama rm <model>' removes one model.",
+  "source": "https://raw.githubusercontent.com/ollama/ollama/main/docs/faq.mdx",
+  "quote": "Where are models stored? - macOS: `~/.ollama/models`",
+  "checked": "2026-12-23"
+}

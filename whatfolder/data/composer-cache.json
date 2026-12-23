@@ -1,0 +1,24 @@
+{
+  "id": "composer-cache",
+  "program": "Composer",
+  "title": "Composer cache",
+  "paths": {
+    "windows": [
+      "%LOCALAPPDATA%\\Composer"
+    ],
+    "macos": [
+      "~/Library/Caches/composer"
+    ],
+    "linux": [
+      "~/.cache/composer",
+      "~/.composer/cache"
+    ]
+  },
+  "holds": "Downloaded PHP package archives and repository information.",
+  "if_deleted": "Composer downloads them again when you next install or update.",
+  "verdict": "rebuilds itself",
+  "clean": "composer clear-cache",
+  "source": "https://getcomposer.org/doc/06-config.md",
+  "quote": "Stores all the caches used by Composer.",
+  "checked": "2026-12-23"
+}

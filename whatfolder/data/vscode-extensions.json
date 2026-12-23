@@ -1,0 +1,23 @@
+{
+  "id": "vscode-extensions",
+  "program": "Visual Studio Code",
+  "title": "VS Code extensions",
+  "paths": {
+    "windows": [
+      "%USERPROFILE%\\.vscode\\extensions"
+    ],
+    "macos": [
+      "~/.vscode/extensions"
+    ],
+    "linux": [
+      "~/.vscode/extensions"
+    ]
+  },
+  "holds": "The extensions you installed in VS Code.",
+  "if_deleted": "All extensions are gone until you install them again.",
+  "verdict": "you lose settings",
+  "clean": "'code --uninstall-extension <publisher.name>' removes one extension.",
+  "source": "https://code.visualstudio.com/docs/configure/extensions/extension-marketplace",
+  "quote": "Extensions are installed in a per-user extensions folder.",
+  "checked": "2026-12-23"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "node-global-modules",
+  "program": "npm",
+  "title": "Global Node.js packages (lib/node_modules)",
+  "paths": {
+    "windows": [
+      "%PROGRAMFILES%\\nodejs\\node_modules"
+    ],
+    "macos": [
+      "**/lib/node_modules"
+    ],
+    "linux": [
+      "**/lib/node_modules"
+    ]
+  },
+  "holds": "Tools installed with 'npm install -g', usually including npm itself.",
+  "if_deleted": "npm and your global commands can stop working, and you may have to reinstall Node.js. Remove single tools with 'npm uninstall -g' instead.",
+  "verdict": "do not touch",
+  "source": "https://docs.npmjs.com/cli/v11/configuring-npm/folders",
+  "quote": "Global installs on Unix systems go to {prefix}/lib/node_modules.",
+  "checked": "2026-12-23"
+}

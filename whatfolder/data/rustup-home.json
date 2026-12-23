@@ -1,0 +1,23 @@
+{
+  "id": "rustup-home",
+  "program": "rustup",
+  "title": "Rust toolchains (rustup folder)",
+  "paths": {
+    "windows": [
+      "%USERPROFILE%\\.rustup"
+    ],
+    "macos": [
+      "~/.rustup"
+    ],
+    "linux": [
+      "~/.rustup"
+    ]
+  },
+  "holds": "Your installed Rust compilers, their add-on components and rustup's settings.",
+  "if_deleted": "Rust stops working until the toolchains are installed again, and extra components and build targets have to be added again.",
+  "verdict": "you lose settings",
+  "clean": "rustup toolchain uninstall TOOLCHAIN",
+  "source": "https://rust-lang.github.io/rustup/environment-variables.html",
+  "quote": "used for storing installed toolchains and configuration options",
+  "checked": "2026-12-23"
+}

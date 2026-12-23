@@ -1,0 +1,17 @@
+{
+  "id": "windows-winsxs",
+  "program": "Windows",
+  "title": "Windows component store (WinSxS)",
+  "paths": {
+    "windows": [
+      "%WINDIR%\\WinSxS"
+    ]
+  },
+  "holds": "Files Windows uses to update itself, change features and recover. Many are the same files Windows is using elsewhere, so the folder looks bigger than it really is.",
+  "if_deleted": "Deleting files here can badly damage Windows: the PC might not start, and updates can stop working.",
+  "verdict": "do not touch",
+  "clean": "Dism.exe /online /Cleanup-Image /StartComponentCleanup",
+  "source": "https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/clean-up-the-winsxs-folder",
+  "quote": "so that your PC might not boot and make it impossible to update.",
+  "checked": "2026-12-23"
+}

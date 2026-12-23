@@ -1,0 +1,17 @@
+{
+  "id": "windows-temp",
+  "program": "Windows programs",
+  "title": "Temporary files folder",
+  "paths": {
+    "windows": [
+      "%TEMP%"
+    ]
+  },
+  "holds": "Working files that many programs put here. Some may be in use, or be the only copy of something you have open.",
+  "if_deleted": "Running programs or installers can fail, and unsaved or recovery copies kept here are lost. Much of the rest is leftovers.",
+  "verdict": "you lose data",
+  "clean": "Settings > System > Storage > Cleanup recommendations > Temporary files",
+  "source": "https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-gettemppath2w",
+  "quote": "The path specified by the TEMP environment variable.",
+  "checked": "2026-12-23"
+}

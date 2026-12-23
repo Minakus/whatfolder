@@ -1,0 +1,23 @@
+{
+  "id": "huggingface-hub",
+  "program": "Hugging Face",
+  "title": "Hugging Face model and dataset cache",
+  "paths": {
+    "windows": [
+      "%USERPROFILE%\\.cache\\huggingface\\hub"
+    ],
+    "macos": [
+      "~/.cache/huggingface/hub"
+    ],
+    "linux": [
+      "~/.cache/huggingface/hub"
+    ]
+  },
+  "holds": "Models and datasets fetched by Python AI libraries, often several gigabytes each.",
+  "if_deleted": "They are downloaded again on next use. A model that was removed or made private since then cannot be fetched again.",
+  "verdict": "rebuilds itself",
+  "clean": "Run 'hf cache ls' to see what is there, then 'hf cache rm' or 'hf cache prune'.",
+  "source": "https://huggingface.co/docs/huggingface_hub/guides/manage-cache",
+  "quote": "the directory contains re-downloadable cache data",
+  "checked": "2026-12-23"
+}

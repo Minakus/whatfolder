@@ -1,0 +1,22 @@
+{
+  "id": "vscode-user-data",
+  "program": "Visual Studio Code",
+  "title": "VS Code user settings and local history",
+  "paths": {
+    "windows": [
+      "%APPDATA%\\Code\\User"
+    ],
+    "macos": [
+      "~/Library/Application Support/Code/User"
+    ],
+    "linux": [
+      "~/.config/Code/User"
+    ]
+  },
+  "holds": "Your settings, profiles and editor state, and also local file history: saved copies of files you edited.",
+  "if_deleted": "Settings reset, and the local history you could restore lost or overwritten files from is gone.",
+  "verdict": "you lose data",
+  "source": "https://code.visualstudio.com/docs/editing/userinterface",
+  "quote": "Each local history entry contains the full contents of the file",
+  "checked": "2026-12-23"
+}

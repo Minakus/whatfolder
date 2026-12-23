@@ -1,0 +1,13 @@
+{
+  "id": "xcode-ios-device-support",
+  "program": "Xcode",
+  "title": "Xcode iOS DeviceSupport",
+  "paths": {
+    "macos": [
+      "~/Library/Developer/Xcode/iOS DeviceSupport"
+    ]
+  },
+  "holds": "Debug symbols Xcode copied from iPhones and iPads you connected.",
+  "verdict": "not verified",
+  "checked": "2026-12-23"
+}

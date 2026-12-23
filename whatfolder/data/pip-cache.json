@@ -1,0 +1,23 @@
+{
+  "id": "pip-cache",
+  "program": "pip",
+  "title": "pip download cache",
+  "paths": {
+    "windows": [
+      "%LOCALAPPDATA%\\pip\\Cache"
+    ],
+    "macos": [
+      "~/Library/Caches/pip"
+    ],
+    "linux": [
+      "~/.cache/pip"
+    ]
+  },
+  "holds": "Downloaded files and wheels that pip built on this computer.",
+  "if_deleted": "pip downloads them again, and rebuilds wheels it had compiled itself, which can take a while for large packages.",
+  "verdict": "rebuilds itself",
+  "clean": "pip cache purge",
+  "source": "https://pip.pypa.io/en/stable/topics/caching/",
+  "quote": "pip cache purge will clear all files from pip’s wheel and HTTP caches.",
+  "checked": "2026-12-23"
+}

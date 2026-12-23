@@ -1,0 +1,23 @@
+{
+  "id": "jetbrains-config",
+  "program": "JetBrains IDEs",
+  "title": "JetBrains IDE configuration",
+  "paths": {
+    "windows": [
+      "%APPDATA%\\JetBrains\\*20*.*"
+    ],
+    "macos": [
+      "~/Library/Application Support/JetBrains/*20*.*"
+    ],
+    "linux": [
+      "~/.config/JetBrains/*20*.*"
+    ]
+  },
+  "holds": "IDE settings, keymaps and templates, and also your scratch files and notes, which are not in any project.",
+  "if_deleted": "Settings go back to defaults and scratch files are gone. On Windows and macOS installed plug-ins go too.",
+  "verdict": "you lose data",
+  "clean": "Help | Delete Leftover IDE Directories removes folders of IDE versions you pick.",
+  "source": "https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html",
+  "quote": "scratches Scratch files and buffers",
+  "checked": "2026-12-23"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "flatpak-app-data",
+  "program": "Flatpak",
+  "title": "Flatpak app data",
+  "paths": {
+    "linux": [
+      "~/.var/app"
+    ]
+  },
+  "holds": "Each Flatpak app's own settings, documents, saves and cache.",
+  "if_deleted": "Apps lose their settings, logins and any files or game saves they stored only here.",
+  "verdict": "you lose data",
+  "clean": "flatpak uninstall --delete-data <app-id>",
+  "source": "https://docs.flatpak.org/en/latest/flatpak-command-reference.html",
+  "quote": "its data directory in ~/.var/app and any permissions it might have are removed",
+  "checked": "2026-12-23"
+}

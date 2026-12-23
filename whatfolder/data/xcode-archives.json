@@ -1,0 +1,16 @@
+{
+  "id": "xcode-archives",
+  "program": "Xcode",
+  "title": "Xcode app archives",
+  "paths": {
+    "macos": [
+      "~/Library/Developer/Xcode/Archives"
+    ]
+  },
+  "holds": "Archived builds of your apps, including the debug symbols for each build.",
+  "if_deleted": "Past builds are gone. Crash reports from versions you shipped may no longer be readable, and rebuilding does not give you the same archive.",
+  "verdict": "you lose data",
+  "source": "https://developer.apple.com/tutorials/data/documentation/xcode/building-your-app-to-include-debugging-information.json",
+  "quote": "You must retain the Xcode archive for each build of your app you distribute.",
+  "checked": "2026-12-23"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "node-modules",
+  "program": "Node.js",
+  "title": "node_modules (installed JavaScript packages)",
+  "paths": {
+    "windows": [
+      "**\\node_modules"
+    ],
+    "macos": [
+      "**/node_modules"
+    ],
+    "linux": [
+      "**/node_modules"
+    ]
+  },
+  "holds": "The packages installed for the JavaScript project or program that contains this folder.",
+  "if_deleted": "In your own project, run your package manager's install command again; hand edits inside are lost. If it belongs to an installed app, that app can break.",
+  "verdict": "you lose settings",
+  "source": "https://docs.npmjs.com/cli/v11/configuring-npm/folders",
+  "quote": "puts stuff in ./node_modules of the current package root.",
+  "checked": "2026-12-23"
+}

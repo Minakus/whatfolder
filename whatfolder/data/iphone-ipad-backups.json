@@ -1,0 +1,21 @@
+{
+  "id": "iphone-ipad-backups",
+  "program": "iTunes / Finder / Apple Devices",
+  "title": "iPhone and iPad backups",
+  "paths": {
+    "windows": [
+      "%USERPROFILE%\\Apple\\MobileSync\\Backup",
+      "%APPDATA%\\Apple Computer\\MobileSync\\Backup"
+    ],
+    "macos": [
+      "~/Library/Application Support/MobileSync/Backup"
+    ]
+  },
+  "holds": "Backups of iPhones and iPads made on this computer. A backup may be the only copy of old photos, messages or app data.",
+  "if_deleted": "Deleted backups cannot be recovered. You can no longer restore a device from them.",
+  "verdict": "you lose data",
+  "clean": "Apple Devices app or Finder: General tab > Manage Backups > right-click a backup > Delete",
+  "source": "https://support.apple.com/en-us/108809",
+  "quote": "After you delete a backup, you can't recover it.",
+  "checked": "2026-12-23"
+}

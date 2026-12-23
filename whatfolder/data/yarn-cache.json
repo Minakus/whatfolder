@@ -1,0 +1,23 @@
+{
+  "id": "yarn-cache",
+  "program": "Yarn",
+  "title": "Yarn 1 download cache",
+  "paths": {
+    "windows": [
+      "%LOCALAPPDATA%\\Yarn\\Cache"
+    ],
+    "macos": [
+      "~/Library/Caches/Yarn"
+    ],
+    "linux": [
+      "~/.cache/yarn"
+    ]
+  },
+  "holds": "Copies of every package that Yarn 1 (classic) has downloaded.",
+  "if_deleted": "Yarn downloads packages again the next time you install. Offline installs stop working until then.",
+  "verdict": "rebuilds itself",
+  "clean": "yarn cache clean",
+  "source": "https://classic.yarnpkg.com/en/docs/cli/cache",
+  "quote": "It will be populated again the next time yarn or yarn install",
+  "checked": "2026-12-23"
+}

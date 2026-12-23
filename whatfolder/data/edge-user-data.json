@@ -1,0 +1,22 @@
+{
+  "id": "edge-user-data",
+  "program": "Microsoft Edge",
+  "title": "Edge user data (all profiles)",
+  "paths": {
+    "windows": [
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data"
+    ],
+    "macos": [
+      "~/Library/Application Support/Microsoft Edge"
+    ],
+    "linux": [
+      "~/.config/microsoft-edge"
+    ]
+  },
+  "holds": "Your Edge profiles: history, favorites, cookies, extensions, saved logins and settings.",
+  "if_deleted": "Edge starts as if new. Anything not synced to an account, such as favorites, history and saved passwords, is gone.",
+  "verdict": "you lose data",
+  "source": "https://learn.microsoft.com/en-us/deployedge/edge-learnmore-create-user-directory-vars",
+  "quote": "The Profile path follows this format: C:\\Users\\<Current-user>\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default.",
+  "checked": "2026-12-23"
+}

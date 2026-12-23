@@ -1,0 +1,23 @@
+{
+  "id": "android-avd",
+  "program": "Android Emulator",
+  "title": "Android virtual devices (AVD)",
+  "paths": {
+    "windows": [
+      "%USERPROFILE%\\.android\\avd"
+    ],
+    "macos": [
+      "~/.android/avd"
+    ],
+    "linux": [
+      "~/.android/avd"
+    ]
+  },
+  "holds": "Your emulated phones and tablets, with the apps, files and settings inside them.",
+  "if_deleted": "The virtual devices and everything saved in them are gone. You can create new, empty ones.",
+  "verdict": "you lose data",
+  "clean": "In Device Manager open a device's menu and select Delete, or run 'avdmanager delete avd -n <name>'.",
+  "source": "https://developer.android.com/studio/run/managing-avds",
+  "quote": "It stores the device user data, such as installed apps and settings",
+  "checked": "2026-12-23"
+}

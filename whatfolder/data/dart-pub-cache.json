@@ -1,0 +1,23 @@
+{
+  "id": "dart-pub-cache",
+  "program": "Dart / Flutter",
+  "title": "Dart and Flutter package cache",
+  "paths": {
+    "windows": [
+      "%LOCALAPPDATA%\\Pub\\Cache"
+    ],
+    "macos": [
+      "~/.pub-cache"
+    ],
+    "linux": [
+      "~/.pub-cache"
+    ]
+  },
+  "holds": "Downloaded Dart and Flutter packages, and also command-line tools you installed with 'dart pub global activate'.",
+  "if_deleted": "Packages are downloaded again when projects fetch them, but globally activated tools are gone until you activate them again.",
+  "verdict": "you lose settings",
+  "clean": "dart pub cache clean",
+  "source": "https://dart.dev/tools/pub/cmd/pub-global",
+  "quote": "Verify that the bin directory for the system cache is in your path.",
+  "checked": "2026-12-23"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "conda-envs",
+  "program": "conda",
+  "title": "conda environments",
+  "paths": {
+    "windows": [
+      "%USERPROFILE%\\anaconda3\\envs",
+      "%USERPROFILE%\\miniconda3\\envs",
+      "%USERPROFILE%\\miniforge3\\envs",
+      "%USERPROFILE%\\.conda\\envs"
+    ],
+    "macos": [
+      "~/anaconda3/envs",
+      "~/miniconda3/envs",
+      "~/miniforge3/envs",
+      "~/.conda/envs"
+    ],
+    "linux": [
+      "~/anaconda3/envs",
+      "~/miniconda3/envs",
+      "~/miniforge3/envs",
+      "~/.conda/envs"
+    ]
+  },
+  "holds": "Your separate conda environments, each with its own Python and installed packages, including ones added with pip.",
+  "if_deleted": "Those environments are gone. If you never exported the package list, you may not be able to rebuild them exactly.",
+  "verdict": "you lose data",
+  "clean": "conda env remove --name NAME",
+  "source": "https://docs.conda.io/projects/conda/en/stable/user-guide/concepts/environments.html",
+  "quote": "directory that contains a specific collection of packages that you have installed",
+  "checked": "2026-12-23"
+}

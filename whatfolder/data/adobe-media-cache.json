@@ -1,0 +1,20 @@
+{
+  "id": "adobe-media-cache",
+  "program": "Adobe Premiere Pro",
+  "title": "Adobe media cache files",
+  "paths": {
+    "windows": [
+      "%APPDATA%\\Adobe\\Common\\Media Cache Files"
+    ],
+    "macos": [
+      "~/Library/Application Support/Adobe/Common/Media Cache Files"
+    ]
+  },
+  "holds": "Helper files (such as audio peaks and converted audio) that Premiere makes from your videos. Your original media is not stored here.",
+  "if_deleted": "Premiere creates them again from the source media when needed, so projects take longer to open the next time.",
+  "verdict": "rebuilds itself",
+  "clean": "Premiere: Preferences (Windows) or Settings (macOS) > Media Cache > Delete next to Remove Media Cache Files",
+  "source": "https://helpx.adobe.com/premiere/desktop/troubleshooting/media-issues/manage-media-cache.html",
+  "quote": "Deleted cache files are recreated whenever the source media requires them.",
+  "checked": "2026-12-23"
+}

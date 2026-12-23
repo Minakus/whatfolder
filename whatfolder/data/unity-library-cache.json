@@ -1,0 +1,31 @@
+{
+  "id": "unity-library-cache",
+  "program": "Unity",
+  "title": "Unity project cache (inside Library)",
+  "paths": {
+    "windows": [
+      "**/Library/PackageCache",
+      "**/Library/ScriptAssemblies",
+      "**/Library/PlayerDataCache",
+      "**/Library/BurstCache"
+    ],
+    "macos": [
+      "**/Library/PackageCache",
+      "**/Library/ScriptAssemblies",
+      "**/Library/PlayerDataCache",
+      "**/Library/BurstCache"
+    ],
+    "linux": [
+      "**/Library/PackageCache",
+      "**/Library/ScriptAssemblies",
+      "**/Library/PlayerDataCache",
+      "**/Library/BurstCache"
+    ]
+  },
+  "holds": "Generated files inside a Unity project's Library folder: installed packages and compiled or cached data.",
+  "if_deleted": "With the project closed, Unity recreates it when you next open the project, which can take a long time. Hand edits to package files are lost.",
+  "verdict": "rebuilds itself",
+  "source": "https://docs.unity3d.com/6000.0/Documentation/Manual/ImportingAssets.html",
+  "quote": "Unity can regenerate all its data from the Assets and ProjectSettings folders",
+  "checked": "2026-12-23"
+}

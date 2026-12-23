@@ -1,0 +1,17 @@
+{
+  "id": "windows-driverstore",
+  "program": "Windows",
+  "title": "Windows driver store",
+  "paths": {
+    "windows": [
+      "%WINDIR%\\System32\\DriverStore"
+    ]
+  },
+  "holds": "Windows' own trusted copies of the driver packages for your hardware.",
+  "if_deleted": "Deleting or changing files by hand breaks the store Windows installs drivers from. Devices may fail to install or work.",
+  "verdict": "do not touch",
+  "clean": "'pnputil /delete-driver <oem#.inf>' removes one driver package. Only for a driver you know you no longer need.",
+  "source": "https://learn.microsoft.com/en-us/windows-hardware/drivers/install/driver-store",
+  "quote": "Once files are staged to the Driver Store, they shouldn't be removed or modified",
+  "checked": "2026-12-23"
+}

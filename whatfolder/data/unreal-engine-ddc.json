@@ -1,0 +1,22 @@
+{
+  "id": "unreal-engine-ddc",
+  "program": "Unreal Engine",
+  "title": "Unreal Engine derived data cache",
+  "paths": {
+    "windows": [
+      "**/Engine/DerivedDataCache"
+    ],
+    "macos": [
+      "**/Engine/DerivedDataCache"
+    ],
+    "linux": [
+      "**/Engine/DerivedDataCache"
+    ]
+  },
+  "holds": "Converted assets and compiled shaders that Unreal Engine generated from your source assets.",
+  "if_deleted": "Unreal Engine generates the data again when needed; expect slow loading and shader compiling for a while.",
+  "verdict": "rebuilds itself",
+  "source": "https://dev.epicgames.com/documentation/unreal-engine/using-derived-data-cache-in-unreal-engine?lang=en-US",
+  "quote": "Content stored in the DDC is disposable",
+  "checked": "2026-12-23"
+}

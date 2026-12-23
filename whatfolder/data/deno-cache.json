@@ -1,0 +1,22 @@
+{
+  "id": "deno-cache",
+  "program": "Deno",
+  "title": "Deno cache folder",
+  "paths": {
+    "windows": [
+      "%LOCALAPPDATA%\\deno"
+    ],
+    "macos": [
+      "~/Library/Caches/deno"
+    ],
+    "linux": [
+      "~/.cache/deno"
+    ]
+  },
+  "holds": "Downloaded modules and compiled files, but also your Deno command history and data that scripts saved with localStorage or Deno KV without choosing a file.",
+  "if_deleted": "Modules are downloaded again, but the history and saved script data are gone for good. The 'deno clean' command erases this same folder.",
+  "verdict": "you lose data",
+  "source": "https://docs.deno.com/runtime/reference/env_variables/",
+  "quote": "defaults to $DENO_DIR/deno_history.txt",
+  "checked": "2026-12-23"
+}

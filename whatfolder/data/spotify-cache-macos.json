@@ -1,0 +1,18 @@
+{
+  "id": "spotify-cache-macos",
+  "program": "Spotify",
+  "title": "Spotify cache (Mac)",
+  "paths": {
+    "macos": [
+      "~/Library/Caches/com.spotify.client",
+      "~/Library/Caches/com.spotify.client.helper"
+    ]
+  },
+  "holds": "Temporary data the Spotify app keeps so music plays without lagging.",
+  "if_deleted": "Spotify fetches what it needs again, using some internet data.",
+  "verdict": "rebuilds itself",
+  "clean": "Spotify app: Settings > Storage > Clear cache",
+  "source": "https://support.spotify.com/uk/article/reinstall-spotify/",
+  "quote": "Open Caches and delete the com.spotify.client and com.spotify.client.helper folders.",
+  "checked": "2026-12-23"
+}

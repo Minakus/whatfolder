@@ -1,0 +1,23 @@
+{
+  "id": "uv-cache",
+  "program": "uv",
+  "title": "uv package cache",
+  "paths": {
+    "windows": [
+      "%LOCALAPPDATA%\\uv\\cache"
+    ],
+    "macos": [
+      "~/.cache/uv"
+    ],
+    "linux": [
+      "~/.cache/uv"
+    ]
+  },
+  "holds": "Packages that uv downloaded or built, plus some project environments it keeps centrally.",
+  "if_deleted": "uv warns that removing files here by hand is never safe. Use its own command, after which packages are downloaded or built again.",
+  "verdict": "do not touch",
+  "clean": "uv cache clean",
+  "source": "https://raw.githubusercontent.com/astral-sh/uv/main/docs/concepts/cache.md",
+  "quote": "never safe to modify the cache directly (e.g., by removing a file or directory)",
+  "checked": "2026-12-23"
+}

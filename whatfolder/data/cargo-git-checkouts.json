@@ -1,0 +1,22 @@
+{
+  "id": "cargo-git-checkouts",
+  "program": "Cargo",
+  "title": "Cargo git checkouts",
+  "paths": {
+    "windows": [
+      "%USERPROFILE%\\.cargo\\git\\checkouts"
+    ],
+    "macos": [
+      "~/.cargo/git/checkouts"
+    ],
+    "linux": [
+      "~/.cargo/git/checkouts"
+    ]
+  },
+  "holds": "Working copies of Rust dependencies that come straight from git repositories.",
+  "if_deleted": "Cargo checks them out again from the repository copies it keeps next to this folder. Edits you made inside are lost.",
+  "verdict": "rebuilds itself",
+  "source": "https://doc.rust-lang.org/cargo/guide/cargo-home.html",
+  "quote": "the required commit of the repo is checked out from the bare repo",
+  "checked": "2026-12-23"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "nvidia-glcache-linux",
+  "program": "NVIDIA driver",
+  "title": "NVIDIA OpenGL shader cache (Linux)",
+  "paths": {
+    "linux": [
+      "~/.cache/nvidia/GLCache",
+      "~/.nv/GLCache"
+    ]
+  },
+  "holds": "Compiled graphics shaders saved by the NVIDIA driver so programs start faster.",
+  "if_deleted": "The driver builds the cache again. Games and 3D programs may load or stutter more the first time.",
+  "verdict": "rebuilds itself",
+  "source": "https://download.nvidia.com/XFree86/Linux-x86_64/510.39.01/README/openglenvvariables.html",
+  "quote": "the driver will populate a fresh cache in the new locations",
+  "checked": "2026-12-23"
+}

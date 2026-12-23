@@ -1,0 +1,23 @@
+{
+  "id": "nuget-global-packages",
+  "program": "NuGet",
+  "title": "NuGet global packages folder",
+  "paths": {
+    "windows": [
+      "%USERPROFILE%\\.nuget\\packages"
+    ],
+    "macos": [
+      "~/.nuget/packages"
+    ],
+    "linux": [
+      "~/.nuget/packages"
+    ]
+  },
+  "holds": "The installed copies of .NET libraries that your projects use directly from here.",
+  "if_deleted": "Projects have to restore their packages, which downloads them again, before they build.",
+  "verdict": "rebuilds itself",
+  "clean": "dotnet nuget locals global-packages --clear",
+  "source": "https://learn.microsoft.com/en-us/nuget/consume-packages/managing-the-global-packages-and-cache-folders",
+  "quote": "you will need to restore your projects again to redownload all required packages",
+  "checked": "2026-12-23"
+}

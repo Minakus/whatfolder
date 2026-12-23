@@ -1,0 +1,18 @@
+{
+  "id": "wsl-distribution-disks",
+  "program": "Windows Subsystem for Linux",
+  "title": "WSL Linux distribution disks",
+  "paths": {
+    "windows": [
+      "%LOCALAPPDATA%\\wsl",
+      "%LOCALAPPDATA%\\Packages\\*\\LocalState\\ext4.vhdx"
+    ]
+  },
+  "holds": "Virtual disks that are your whole Linux systems: your files, installed programs and settings.",
+  "if_deleted": "Everything inside that Linux system is lost and the distribution is left broken.",
+  "verdict": "do not touch",
+  "clean": "'wsl --unregister <name>' erases one distribution with all its data; back it up first.",
+  "source": "https://learn.microsoft.com/en-us/windows/wsl/disk-space",
+  "quote": "Doing so could cause your Linux distribution to become corrupted.",
+  "checked": "2026-12-23"
+}

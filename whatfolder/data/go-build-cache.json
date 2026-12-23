@@ -1,0 +1,23 @@
+{
+  "id": "go-build-cache",
+  "program": "Go",
+  "title": "Go build cache",
+  "paths": {
+    "windows": [
+      "%LOCALAPPDATA%\\go-build"
+    ],
+    "macos": [
+      "~/Library/Caches/go-build"
+    ],
+    "linux": [
+      "~/.cache/go-build"
+    ]
+  },
+  "holds": "Compiled pieces and test results that Go keeps to make later builds faster.",
+  "if_deleted": "Go compiles everything again, so the next builds and tests are slower.",
+  "verdict": "rebuilds itself",
+  "clean": "go clean -cache",
+  "source": "https://pkg.go.dev/cmd/go",
+  "quote": "The go command periodically deletes cached data that has not been used recently.",
+  "checked": "2026-12-23"
+}

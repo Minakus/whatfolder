@@ -1,0 +1,23 @@
+{
+  "id": "bun-cache",
+  "program": "Bun",
+  "title": "Bun global package cache",
+  "paths": {
+    "windows": [
+      "%USERPROFILE%\\.bun\\install\\cache"
+    ],
+    "macos": [
+      "~/.bun/install/cache"
+    ],
+    "linux": [
+      "~/.bun/install/cache"
+    ]
+  },
+  "holds": "Every package Bun has downloaded, and the shared package store if you turned it on.",
+  "if_deleted": "Bun downloads packages again. Projects that use the shared (global) store need 'bun install' run again before they work.",
+  "verdict": "you lose settings",
+  "clean": "bun pm cache rm",
+  "source": "https://raw.githubusercontent.com/oven-sh/bun/main/docs/pm/cli/pm.mdx",
+  "quote": "run bun install again in each project with globalStore = true",
+  "checked": "2026-12-23"
+}

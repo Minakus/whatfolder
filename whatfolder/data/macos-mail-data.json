@@ -1,0 +1,16 @@
+{
+  "id": "macos-mail-data",
+  "program": "Mail (macOS)",
+  "title": "Apple Mail data",
+  "paths": {
+    "macos": [
+      "~/Library/Mail"
+    ]
+  },
+  "holds": "Apple Mail's mail stored on this Mac, including mailboxes that may exist only here.",
+  "if_deleted": "Mail kept only on this Mac is gone. Mail still on a server may download again, which can take a long time.",
+  "verdict": "you lose data",
+  "source": "https://support.apple.com/guide/mail/import-or-export-mailboxes-mlhlp1030/mac",
+  "quote": "or a folder in the ~/Library/Mail/ folder on another Mac",
+  "checked": "2026-12-23"
+}

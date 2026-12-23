@@ -1,0 +1,23 @@
+{
+  "id": "jetbrains-caches",
+  "program": "JetBrains IDEs",
+  "title": "JetBrains IDE caches and Local History",
+  "paths": {
+    "windows": [
+      "%LOCALAPPDATA%\\JetBrains\\*20*.*"
+    ],
+    "macos": [
+      "~/Library/Caches/JetBrains/*20*.*"
+    ],
+    "linux": [
+      "~/.cache/JetBrains/*20*.*"
+    ]
+  },
+  "holds": "Caches and also Local History, the IDE's own record of earlier versions of your files.",
+  "if_deleted": "Caches are rebuilt, but Local History is gone, including changes and deleted files never committed to Git.",
+  "verdict": "you lose data",
+  "clean": "In the IDE use File | Invalidate Caches; Local History is kept unless you tick that option.",
+  "source": "https://www.jetbrains.com/help/idea/directories-used-by-the-ide-to-store-settings-caches-plugins-and-logs.html",
+  "quote": "system directory contains caches and local history files",
+  "checked": "2026-12-23"
+}

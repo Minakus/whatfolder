@@ -1,0 +1,13 @@
+{
+  "id": "windows-update-download",
+  "program": "Windows Update",
+  "title": "Windows Update downloads",
+  "paths": {
+    "windows": [
+      "%WINDIR%\\SoftwareDistribution\\Download"
+    ]
+  },
+  "holds": "Update files that Windows Update has downloaded.",
+  "verdict": "not verified",
+  "checked": "2026-12-23"
+}

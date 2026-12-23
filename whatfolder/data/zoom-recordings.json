@@ -1,0 +1,22 @@
+{
+  "id": "zoom-recordings",
+  "program": "Zoom",
+  "title": "Zoom local recordings",
+  "paths": {
+    "windows": [
+      "%USERPROFILE%\\Documents\\Zoom"
+    ],
+    "macos": [
+      "~/Documents/Zoom"
+    ],
+    "linux": [
+      "~/Documents/Zoom"
+    ]
+  },
+  "holds": "Meeting recordings and other meeting files that Zoom saved on this computer.",
+  "if_deleted": "Recordings saved on this computer are gone unless you copied or uploaded them somewhere else.",
+  "verdict": "you lose data",
+  "source": "https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0059856",
+  "quote": "in your Documents folder in a file named zoom",
+  "checked": "2026-12-23"
+}

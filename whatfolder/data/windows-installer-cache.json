@@ -1,0 +1,16 @@
+{
+  "id": "windows-installer-cache",
+  "program": "Windows Installer",
+  "title": "Windows Installer cache",
+  "paths": {
+    "windows": [
+      "%WINDIR%\\Installer"
+    ]
+  },
+  "holds": "Files that installed programs need later to be updated, repaired or uninstalled.",
+  "if_deleted": "Some programs can no longer be updated, repaired or uninstalled, and you might not notice until much later. The files are unique to this computer, so they cannot be copied from another one.",
+  "verdict": "do not touch",
+  "source": "https://learn.microsoft.com/en-us/troubleshoot/windows-client/application-management/missing-windows-installer-cache",
+  "quote": "this cache is located in the c:\\windows\\installer folder, and it should not be deleted.",
+  "checked": "2026-12-23"
+}

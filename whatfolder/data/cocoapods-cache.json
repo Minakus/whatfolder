@@ -1,0 +1,17 @@
+{
+  "id": "cocoapods-cache",
+  "program": "CocoaPods",
+  "title": "CocoaPods cache",
+  "paths": {
+    "macos": [
+      "~/Library/Caches/CocoaPods"
+    ]
+  },
+  "holds": "Downloaded copies of the libraries (pods) your Xcode projects use.",
+  "if_deleted": "CocoaPods downloads them again the next time a project needs them.",
+  "verdict": "rebuilds itself",
+  "clean": "pod cache clean --all",
+  "source": "https://guides.cocoapods.org/terminal/commands.html",
+  "quote": "Remove the cache for a given pod, or clear the cache completely.",
+  "checked": "2026-12-23"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "cypress-cache",
+  "program": "Cypress",
+  "title": "Cypress app cache",
+  "paths": {
+    "windows": [
+      "%LOCALAPPDATA%\\Cypress\\Cache"
+    ],
+    "macos": [
+      "~/Library/Caches/Cypress"
+    ],
+    "linux": [
+      "~/.cache/Cypress"
+    ]
+  },
+  "holds": "The downloaded Cypress test application, often several versions of it.",
+  "if_deleted": "Cypress tests do not start until the app is installed again with 'cypress install'.",
+  "verdict": "you lose settings",
+  "clean": "npx cypress cache clear",
+  "source": "https://docs.cypress.io/app/references/advanced-installation",
+  "quote": "cypress cache clear Deletes all cached Cypress binaries.",
+  "checked": "2026-12-23"
+}

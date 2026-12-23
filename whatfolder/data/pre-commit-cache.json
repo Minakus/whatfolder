@@ -1,0 +1,23 @@
+{
+  "id": "pre-commit-cache",
+  "program": "pre-commit",
+  "title": "pre-commit cache",
+  "paths": {
+    "windows": [
+      "%USERPROFILE%\\.cache\\pre-commit"
+    ],
+    "macos": [
+      "~/.cache/pre-commit"
+    ],
+    "linux": [
+      "~/.cache/pre-commit"
+    ]
+  },
+  "holds": "Installed hook tools, and backup patches of unstaged changes that pre-commit set aside while running.",
+  "if_deleted": "Hooks are installed again on the next run, but the backup patches are gone. 'pre-commit clean' erases them too.",
+  "verdict": "you lose data",
+  "clean": "pre-commit gc",
+  "source": "https://raw.githubusercontent.com/pre-commit/pre-commit/main/pre_commit/staged_files_only.py",
+  "quote": "Save the current unstaged changes as a patch",
+  "checked": "2026-12-23"
+}

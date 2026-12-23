@@ -1,0 +1,23 @@
+{
+  "id": "pnpm-store",
+  "program": "pnpm",
+  "title": "pnpm package store",
+  "paths": {
+    "windows": [
+      "%LOCALAPPDATA%\\pnpm\\store"
+    ],
+    "macos": [
+      "~/Library/pnpm/store"
+    ],
+    "linux": [
+      "~/.local/share/pnpm/store"
+    ]
+  },
+  "holds": "Packages shared by your pnpm projects. It also holds the files behind tools installed globally with pnpm.",
+  "if_deleted": "Globally installed pnpm tools, and projects that link into the store, can stop working until you install again.",
+  "verdict": "you lose settings",
+  "clean": "pnpm store prune",
+  "source": "https://pnpm.io/global-virtual-store",
+  "quote": "Global installs (pnpm add -g) use the global virtual store by default.",
+  "checked": "2026-12-23"
+}

@@ -1,0 +1,22 @@
+{
+  "id": "whisper-cache",
+  "program": "OpenAI Whisper",
+  "title": "Whisper speech model cache",
+  "paths": {
+    "windows": [
+      "%USERPROFILE%\\.cache\\whisper"
+    ],
+    "macos": [
+      "~/.cache/whisper"
+    ],
+    "linux": [
+      "~/.cache/whisper"
+    ]
+  },
+  "holds": "Speech recognition model files that Whisper downloaded.",
+  "if_deleted": "Whisper downloads a model again the next time you use it.",
+  "verdict": "rebuilds itself",
+  "source": "https://raw.githubusercontent.com/openai/whisper/main/whisper/__init__.py",
+  "quote": "by default, it uses \"~/.cache/whisper\"",
+  "checked": "2026-12-23"
+}

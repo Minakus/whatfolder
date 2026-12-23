@@ -1,0 +1,22 @@
+{
+  "id": "pytorch-hub-cache",
+  "program": "PyTorch",
+  "title": "PyTorch Hub cache",
+  "paths": {
+    "windows": [
+      "%USERPROFILE%\\.cache\\torch\\hub"
+    ],
+    "macos": [
+      "~/.cache/torch/hub"
+    ],
+    "linux": [
+      "~/.cache/torch/hub"
+    ]
+  },
+  "holds": "Model code and weights fetched through torch.hub, and the list of repositories you agreed to trust.",
+  "if_deleted": "Code and weights are downloaded again on next use. The list of trusted repositories is lost, so you may be asked again.",
+  "verdict": "you lose settings",
+  "source": "https://raw.githubusercontent.com/pytorch/pytorch/main/torch/hub.py",
+  "quote": "Get the Torch Hub cache directory used for storing downloaded models & weights.",
+  "checked": "2026-12-23"
+}

@@ -1,0 +1,23 @@
+{
+  "id": "virtualbox-vms",
+  "program": "VirtualBox",
+  "title": "VirtualBox virtual machines",
+  "paths": {
+    "windows": [
+      "%USERPROFILE%\\VirtualBox VMs"
+    ],
+    "macos": [
+      "~/VirtualBox VMs"
+    ],
+    "linux": [
+      "~/VirtualBox VMs"
+    ]
+  },
+  "holds": "Whole virtual computers: their disks, snapshots and settings.",
+  "if_deleted": "The virtual machines and every file inside them are gone.",
+  "verdict": "you lose data",
+  "clean": "'VBoxManage unregistervm <name> --delete' removes one machine and its files for good.",
+  "source": "https://www.virtualbox.org/manual/ch10.html",
+  "quote": "where all the files of that machine are stored",
+  "checked": "2026-12-23"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "xcode-derived-data",
+  "program": "Xcode",
+  "title": "Xcode DerivedData",
+  "paths": {
+    "macos": [
+      "~/Library/Developer/Xcode/DerivedData"
+    ]
+  },
+  "holds": "Build output and other files Xcode generates for your projects.",
+  "verdict": "not verified",
+  "checked": "2026-12-23"
+}

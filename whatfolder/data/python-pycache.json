@@ -1,0 +1,22 @@
+{
+  "id": "python-pycache",
+  "program": "Python",
+  "title": "Python compiled file cache (__pycache__)",
+  "paths": {
+    "windows": [
+      "**\\__pycache__"
+    ],
+    "macos": [
+      "**/__pycache__"
+    ],
+    "linux": [
+      "**/__pycache__"
+    ]
+  },
+  "holds": "Compiled copies of Python files, kept so that programs start faster.",
+  "if_deleted": "Python creates them again when the code next runs.",
+  "verdict": "rebuilds itself",
+  "source": "https://docs.python.org/3/tutorial/modules.html",
+  "quote": "Python caches the compiled version of each module in the __pycache__ directory",
+  "checked": "2026-12-23"
+}

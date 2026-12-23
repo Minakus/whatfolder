@@ -1,0 +1,20 @@
+{
+  "id": "homebrew-cache",
+  "program": "Homebrew",
+  "title": "Homebrew download cache",
+  "paths": {
+    "macos": [
+      "~/Library/Caches/Homebrew"
+    ],
+    "linux": [
+      "~/.cache/Homebrew"
+    ]
+  },
+  "holds": "Installers and archives that Homebrew has downloaded. Installed programs live elsewhere.",
+  "if_deleted": "Homebrew downloads them again if needed. Note that 'brew cleanup' also removes old versions of installed formulae.",
+  "verdict": "rebuilds itself",
+  "clean": "brew cleanup",
+  "source": "https://docs.brew.sh/Manpage",
+  "quote": "Use this directory as the download cache.",
+  "checked": "2026-12-23"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "gradle-caches",
+  "program": "Gradle",
+  "title": "Gradle caches and downloaded distributions",
+  "paths": {
+    "windows": [
+      "%USERPROFILE%\\.gradle\\caches",
+      "%USERPROFILE%\\.gradle\\wrapper\\dists"
+    ],
+    "macos": [
+      "~/.gradle/caches",
+      "~/.gradle/wrapper/dists"
+    ],
+    "linux": [
+      "~/.gradle/caches",
+      "~/.gradle/wrapper/dists"
+    ]
+  },
+  "holds": "Downloaded libraries, saved build results, and copies of Gradle itself fetched by projects.",
+  "if_deleted": "Gradle downloads or builds them again. The next build can be much slower and needs a network connection.",
+  "verdict": "rebuilds itself",
+  "source": "https://docs.gradle.org/current/userguide/directory_layout.html",
+  "quote": "Depending on whether the file can be recreated locally or downloaded from a remote repository",
+  "checked": "2026-12-23"
+}

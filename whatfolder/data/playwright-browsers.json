@@ -1,0 +1,32 @@
+{
+  "id": "playwright-browsers",
+  "program": "Playwright",
+  "title": "Playwright browsers",
+  "paths": {
+    "windows": [
+      "%LOCALAPPDATA%\\ms-playwright\\chromium-*",
+      "%LOCALAPPDATA%\\ms-playwright\\chromium_headless_shell-*",
+      "%LOCALAPPDATA%\\ms-playwright\\firefox-*",
+      "%LOCALAPPDATA%\\ms-playwright\\webkit-*"
+    ],
+    "macos": [
+      "~/Library/Caches/ms-playwright/chromium-*",
+      "~/Library/Caches/ms-playwright/chromium_headless_shell-*",
+      "~/Library/Caches/ms-playwright/firefox-*",
+      "~/Library/Caches/ms-playwright/webkit-*"
+    ],
+    "linux": [
+      "~/.cache/ms-playwright/chromium-*",
+      "~/.cache/ms-playwright/chromium_headless_shell-*",
+      "~/.cache/ms-playwright/firefox-*",
+      "~/.cache/ms-playwright/webkit-*"
+    ]
+  },
+  "holds": "Private copies of Chromium, Firefox and WebKit that Playwright uses for automated testing.",
+  "if_deleted": "Tests and tools that drive these browsers fail until you run 'npx playwright install' again.",
+  "verdict": "you lose settings",
+  "clean": "npx playwright uninstall --all",
+  "source": "https://playwright.dev/docs/browsers",
+  "quote": "Playwright downloads Chromium, WebKit and Firefox browsers into the OS-specific cache folders",
+  "checked": "2026-12-23"
+}

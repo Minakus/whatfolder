@@ -1,0 +1,21 @@
+{
+  "id": "teams-cache",
+  "program": "Microsoft Teams",
+  "title": "Teams local app data",
+  "paths": {
+    "windows": [
+      "%LOCALAPPDATA%\\Packages\\MSTeams_8wekyb3d8bbwe\\LocalCache\\Microsoft\\MSTeams"
+    ],
+    "macos": [
+      "~/Library/Group Containers/UBF8T346G9.com.microsoft.teams",
+      "~/Library/Containers/com.microsoft.teams2"
+    ]
+  },
+  "holds": "Teams' local cache, diagnostic logs and personalization settings.",
+  "if_deleted": "Teams rebuilds its cache and takes longer to start once. Personalization settings may need to be set again, and diagnostic logs are lost.",
+  "verdict": "you lose settings",
+  "clean": "Windows: Settings > Apps > Installed apps > Microsoft Teams > Advanced options > Reset",
+  "source": "https://learn.microsoft.com/en-us/microsoftteams/troubleshoot/teams-administration/clear-teams-cache",
+  "quote": "This data includes any personalization settings that you configured.",
+  "checked": "2026-12-23"
+}

@@ -1,0 +1,16 @@
+{
+  "id": "windows-package-cache",
+  "program": "Program installers (WiX Burn)",
+  "title": "Installer package cache",
+  "paths": {
+    "windows": [
+      "%PROGRAMDATA%\\Package Cache"
+    ]
+  },
+  "holds": "Copies of installers that some programs, often Microsoft and developer tools, keep for later maintenance.",
+  "if_deleted": "Programs whose installers are kept here may fail to repair, update or uninstall.",
+  "verdict": "do not touch",
+  "source": "https://docs.firegiant.com/wix/development/wips/4278-allow-administrators-and-users-to-redefine-the-payload-cache-locations/",
+  "quote": "Burn will use the default package cache location of “%ProgramData%\\Package Cache”.",
+  "checked": "2026-12-23"
+}

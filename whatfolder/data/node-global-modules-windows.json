@@ -1,0 +1,16 @@
+{
+  "id": "node-global-modules-windows",
+  "program": "npm",
+  "title": "Global npm packages (Windows)",
+  "paths": {
+    "windows": [
+      "%APPDATA%\\npm\\node_modules"
+    ]
+  },
+  "holds": "Command-line tools you installed for yourself with 'npm install -g'.",
+  "if_deleted": "Those commands stop working until you install each tool again.",
+  "verdict": "you lose settings",
+  "source": "https://docs.npmjs.com/cli/v11/configuring-npm/folders",
+  "quote": "Global installs on Windows go to {prefix}/node_modules",
+  "checked": "2026-12-23"
+}

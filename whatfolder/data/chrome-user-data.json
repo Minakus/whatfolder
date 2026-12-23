@@ -1,0 +1,23 @@
+{
+  "id": "chrome-user-data",
+  "program": "Google Chrome",
+  "title": "Chrome user data (all profiles)",
+  "paths": {
+    "windows": [
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data"
+    ],
+    "macos": [
+      "~/Library/Application Support/Google/Chrome"
+    ],
+    "linux": [
+      "~/.config/google-chrome"
+    ]
+  },
+  "holds": "Your Chrome profiles: history, bookmarks, cookies, extensions, saved logins and settings, along with some temporary data.",
+  "if_deleted": "Chrome starts as if new. Anything not synced to an account, such as bookmarks, history and saved passwords, is gone.",
+  "verdict": "you lose data",
+  "clean": "In Chrome: More (top right) > Delete browsing data, then tick only what you can afford to lose.",
+  "source": "https://chromium.googlesource.com/chromium/src/+/HEAD/docs/user_data_dir.md",
+  "quote": "The user data directory contains profile data such as history, bookmarks, and cookies",
+  "checked": "2026-12-23"
+}

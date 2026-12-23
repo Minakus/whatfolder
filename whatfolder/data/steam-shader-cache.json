@@ -1,0 +1,14 @@
+{
+  "id": "steam-shader-cache",
+  "program": "Steam",
+  "title": "Steam shader cache",
+  "paths": {
+    "windows": [
+      "%PROGRAMFILES(X86)%\\Steam\\steamapps\\shadercache",
+      "**/steamapps/shadercache"
+    ]
+  },
+  "holds": "Graphics shader files that Steam keeps for individual games.",
+  "verdict": "not verified",
+  "checked": "2026-12-23"
+}
