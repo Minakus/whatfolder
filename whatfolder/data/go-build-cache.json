@@ -13,9 +13,9 @@
       "~/.cache/go-build"
     ]
   },
-  "holds": "Compiled pieces and test results that Go keeps to make later builds faster.",
-  "if_deleted": "Go compiles everything again, so the next builds and tests are slower.",
-  "verdict": "rebuilds itself",
+  "holds": "Compiled pieces and test results that Go keeps to make later builds faster. If you use Go fuzz testing, also the test inputs fuzzing has found.",
+  "if_deleted": "Go compiles everything again, so builds are slower once. Inputs found by fuzzing are gone; fuzzing may be less effective until it finds similar ones again.",
+  "verdict": "you lose data",
   "clean": "go clean -cache",
   "source": "https://pkg.go.dev/cmd/go",
   "quote": "The go command periodically deletes cached data that has not been used recently.",

@@ -18,7 +18,7 @@
   "holds": "The virtual disks that hold all your Docker containers, images and volumes, including databases in volumes.",
   "if_deleted": "Your containers, images and volumes are lost, and you are removing a disk Docker Desktop manages. Clean up from inside Docker instead.",
   "verdict": "do not touch",
-  "clean": "'docker system prune' removes stopped containers, unused networks, images and build cache; it asks first.",
+  "clean": "'docker system prune' removes stopped containers (and files written inside them), unused networks, dangling (untagged) images and unused build cache; it asks first.",
   "source": "https://docs.docker.com/desktop/settings-and-maintenance/backup-and-restore/",
   "quote": "you can back up its VM disk and image data directly from disk",
   "checked": "2026-12-23"

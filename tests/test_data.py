@@ -43,6 +43,35 @@ def test_no_folder_is_lighter_than_something_inside_it():
     assert wrong == []
 
 
+def text(name, key):
+    return next(entry for entry in ENTRIES if entry["id"] == name)[key].lower()
+
+
+def test_go_build_cache_names_the_fuzzing_inputs():
+    assert text("go-build-cache", "verdict") != "rebuilds itself"
+    assert "fuzz" in text("go-build-cache", "holds") and "fuzz" in text("go-build-cache", "if_deleted")
+
+
+@pytest.mark.parametrize("name", ["docker-engine-data", "docker-desktop-data"])
+def test_docker_prune_claims_match_its_default(name):
+    clean = text(name, "clean")
+    assert "dangling" in clean and "stopped containers" in clean and "unused images" not in clean
+
+
+@pytest.mark.parametrize("name", ["node-modules", "poetry-cache", "conda-envs"])
+def test_folders_that_can_hold_hand_made_changes_are_not_marked_light(name):
+    assert text(name, "verdict") == "you lose data"
+
+
+def test_readme_commands_can_be_pasted():
+    readme = (kb.DATA.parents[1] / "README.md").read_text(encoding="utf-8")
+    blocks = readme.split("```")[1::2]
+    assert not [line for block in blocks for line in block.splitlines() if "<this" in line]
+    # "\\ " escapes a space in bash only; quotes work in PowerShell and cmd too.
+    assert not [line for block in blocks for line in block.splitlines()
+                if line.startswith("$ python") and "\\ " in line]
+
+
 def test_good_record_passes():
     assert kb.problems(GOOD, "a") == []
 

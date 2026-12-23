@@ -10,7 +10,7 @@
   "holds": "Docker's containers, images, volumes and other daemon data.",
   "if_deleted": "Deleting files here by hand can break Docker, and containers and volume data are lost.",
   "verdict": "do not touch",
-  "clean": "'docker system prune' removes stopped containers and unused images; volumes are kept unless you ask.",
+  "clean": "'docker system prune' removes stopped containers (and files written inside them), unused networks, dangling (untagged) images and unused build cache; it asks first. Volumes are kept unless you ask.",
   "source": "https://docs.docker.com/engine/storage/drivers/overlayfs-driver/",
   "quote": "Don't directly manipulate any files or directories within /var/lib/docker/.",
   "checked": "2026-12-23"

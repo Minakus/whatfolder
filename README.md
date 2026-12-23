@@ -4,8 +4,9 @@
 
 ![A folder path is pasted and its label appears: rebuilds itself, you lose data, do not touch](docs/demo.gif)
 
+Download or clone this repository, open a terminal in its folder and run:
+
 ```
-git clone <this repository> && cd whatfolder
 python -m whatfolder --scan
 ```
 
@@ -15,7 +16,7 @@ No Python? Open `docs/index.html` in a browser and paste a path: the page is one
 ## Examples
 
 ```
-$ python -m whatfolder ~/Library/Application\ Support/MobileSync/Backup
+$ python -m whatfolder "~/Library/Application Support/MobileSync/Backup"
 
   iPhone and iPad backups  (iTunes / Finder / Apple Devices)
 
@@ -64,7 +65,7 @@ files from its cache by hand.
 - A part of a known folder gets **no verdict**. An unknown folder gets "I don't know this one", its newest file
   date and file types, and a ready template for adding it.
 - Reading only: names, sizes and dates. No file in your folders is opened, links and junctions found inside
-  them are not followed, and a test watches Python's audit events to prove that nothing is written, renamed or
+  them are not followed, `--scan` does not measure a folder it could only reach through a link, and a test watches Python's audit events to prove that nothing is written, renamed or
   removed. (Python itself may cache its compiled code next to whatfolder's own sources.)
 
 ## Limits

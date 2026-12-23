@@ -14,8 +14,8 @@
     ]
   },
   "holds": "Downloaded packages, and by default also the virtual environments of your Poetry projects.",
-  "if_deleted": "Packages are downloaded again, but the virtual environments are gone and each project needs 'poetry install' again. The clean command below leaves the environments alone.",
-  "verdict": "you lose settings",
+  "if_deleted": "Packages are downloaded again, but the virtual environments are gone, with anything you added to them by hand. The clean command below leaves the environments alone.",
+  "verdict": "you lose data",
   "clean": "poetry cache clear --all",
   "source": "https://python-poetry.org/docs/configuration/",
   "quote": "by default will create a virtual environment under {cache-dir}/virtualenvs",

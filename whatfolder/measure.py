@@ -4,9 +4,20 @@ import os
 from collections import Counter
 
 
+# Read from stat results: os.path.isjunction only exists from Python 3.12.
+JUNCTION = 0xA0000003  # IO_REPARSE_TAG_MOUNT_POINT
+
+
+def _junction(info):
+    return getattr(info, "st_reparse_tag", 0) == JUNCTION
+
+
 def is_link(path):
     """Symlink or Windows junction."""
-    return os.path.islink(path) or getattr(os.path, "isjunction", lambda _: False)(path)
+    try:
+        return os.path.islink(path) or _junction(os.lstat(path))
+    except OSError:
+        return False
 
 
 def measure(folder):
@@ -19,13 +30,12 @@ def measure(folder):
             with os.scandir(pending.pop()) as listing:
                 for item in listing:
                     try:
-                        junction = getattr(item, "is_junction", lambda: False)()
-                        if item.is_symlink() or junction:
+                        info = item.stat(follow_symlinks=False)
+                        if item.is_symlink() or _junction(info):
                             stats["links"] += 1
                         elif item.is_dir(follow_symlinks=False):
                             pending.append(item.path)
                         else:
-                            info = item.stat(follow_symlinks=False)
                             stats["files"] += 1
                             stats["bytes"] += info.st_size
                             stats["newest"] = max(stats["newest"], info.st_mtime)

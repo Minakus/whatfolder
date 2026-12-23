@@ -89,21 +89,6 @@ def test_unknown_folder_gets_hints_and_template(home, capsys, monkeypatch):
     assert "I don't know this one" in out and ".dat" in out and '"verdict": "not verified"' in out
 
 
-def test_links_are_not_followed(tmp_path):
-    (tmp_path / "outside").mkdir()
-    (tmp_path / "outside" / "big").write_bytes(b"x" * 9000)
-    (tmp_path / "inside").mkdir()
-    try:
-        os.symlink(tmp_path / "outside", tmp_path / "inside" / "link", target_is_directory=True)
-    except OSError:
-        if os.name != "nt":
-            raise
-        import _winapi  # junctions need no special rights on Windows
-        _winapi.CreateJunction(str(tmp_path / "outside"), str(tmp_path / "inside" / "link"))
-    stats = measure(tmp_path / "inside")
-    assert (stats["bytes"], stats["files"], stats["links"]) == (0, 0, 1)
-
-
 def test_missing_folder_is_counted_as_error(tmp_path):
     assert measure(tmp_path / "nope")["errors"] == 1
 

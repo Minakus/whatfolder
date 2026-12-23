@@ -33,8 +33,18 @@ def expand(pattern, env=None):
     return os.path.normpath(pattern)
 
 
+def linked(path):
+    """True if the folder, or a folder above it up to the home folder, is a link."""
+    home = os.path.normcase(os.path.expanduser("~"))
+    while os.path.normcase(path) != home and os.path.dirname(path) != path:
+        if is_link(path):
+            return True
+        path = os.path.dirname(path)
+    return False
+
+
 def scan(entries, system=None):
-    """Yield (record, path, stats or None when the folder itself is a link)."""
+    """Yield (record, path, stats or None when the folder is reached through a link)."""
     system = system or system_name()
     seen = set()
     for entry in entries:
@@ -46,4 +56,4 @@ def scan(entries, system=None):
                 if path in seen or not os.path.isdir(path):
                     continue
                 seen.add(path)
-                yield entry, path, None if is_link(path) else measure(path)
+                yield entry, path, None if linked(path) else measure(path)
