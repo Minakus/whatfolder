@@ -22,6 +22,13 @@ def problems(entry, stem):
     bad += [f"unknown key {key}" for key in entry if key not in need + list(SOURCED)]
     if bad:
         return bad
+    if not all(isinstance(value, str) for key, value in entry.items() if key != "paths"):
+        return ["every value except paths must be text"]
+    paths = entry["paths"]
+    if not isinstance(paths, dict) or not all(
+            isinstance(group, list) and all(isinstance(path, str) for path in group)
+            for group in paths.values()):
+        return ["paths must map a system to a list of texts"]
     if entry["id"] != stem:
         bad.append("id must equal the file name")
     if entry["verdict"] not in VERDICTS:

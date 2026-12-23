@@ -25,8 +25,24 @@ VARIABLE = re.compile(r"^(?:%([^%/]+)%|\$env:(\w+)|\$\{(\w+)\}|\$(\w+))(?=/|$)",
 HOME = re.compile(r"^(?:[a-z]:/users/[^/]+|/users/[^/]+|(?:/var)?/home/[^/]+|/root)(?=/|$)", re.I)
 
 
+# Heavier verdicts win ties.
+WEIGHT = {"rebuilds itself": 1, "you lose settings": 2, "you lose data": 3, "do not touch": 4}
+
+
+def _collapse(path):
+    """Resolve "." and ".." without touching the disk."""
+    kept = []
+    for part in path.split("/"):
+        if part == ".." and len(kept) > 1 and kept[-1] not in ("..", "~"):
+            kept.pop()
+        elif part != ".":
+            kept.append(part)
+    return "/".join(kept)
+
+
 def normalize(path):
     path = path.strip().strip("\"'").strip().replace("\\", "/")
+    path = re.sub(r"^//[?.]/", "", path)  # \\?\C:\ long-path prefix
     path = re.sub(r"/{2,}", "/", path)
     found = VARIABLE.match(path)
     if found:
@@ -34,7 +50,7 @@ def normalize(path):
         if name in VARIABLES:
             path = VARIABLES[name] + path[found.end():]
     path = HOME.sub("~", path)
-    path = re.sub(r"^[a-z]:", "C:", path, flags=re.I)  # any drive letter
+    path = _collapse(re.sub(r"^[a-z]:", "C:", path, flags=re.I))  # any drive letter
     return path.rstrip("/") or "/"
 
 
@@ -42,7 +58,7 @@ def _same(part, pattern, fold):
     if fold:
         part, pattern = part.lower(), pattern.lower()
     regex = ".*".join(re.escape(piece) for piece in pattern.split("*"))
-    return re.fullmatch(regex, part) is not None
+    return re.fullmatch(regex, part, re.S) is not None
 
 
 def _compare(parts, pattern, fold):
@@ -74,7 +90,7 @@ def lookup(path, entries):
                     found[result[0]].append((result[1], entry))
 
     def best(matches):
-        return max(matches, key=lambda item: item[0])
+        return max(matches, key=lambda item: (item[0], WEIGHT.get(item[1].get("verdict"), 0)))
 
     if found["exact"]:
         score, entry = best(found["exact"])

@@ -42,6 +42,10 @@ CASES = [
     ("/srv/app/node_modules/left-pad", "inside", ["modules"]),
     (r"C:\Users\a\AppData\Roaming\Mozilla\Firefox\Profiles\x1.default", "exact", ["profile"]),
     (r"c:\windows\installer", "exact", ["installer"]),
+    ("\\\\?\\C:\\Windows\\Installer", "exact", ["installer"]),
+    (r"C:\Windows\System32\..\.\Installer", "exact", ["installer"]),
+    ("~/.npm/../x", "unknown", []),
+    ("~/a\u2028b/node_modules", "exact", ["modules"]),
     ("~/.cache", "contains", ["pip", "hf-home", "hf-hub"]),
     ("~/.cache/pip-tools", "unknown", []),
     ("/home/sam/Projects", "unknown", []),
@@ -57,6 +61,11 @@ CASES = [
 def test_lookup(path, kind, ids):
     found_kind, found = lookup(path, ENTRIES)
     assert (found_kind, [item["id"] for item in found]) == (kind, ids)
+
+
+def test_heavier_verdict_wins_a_tie():
+    records = [entry("light", windows=["C:/App/*"]), entry("heavy", "you lose data", windows=["C:/App/P*"])]
+    assert lookup("C:/App/P1", records)[1][0]["id"] == "heavy"
 
 
 def test_user_name_is_removed():

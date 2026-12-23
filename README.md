@@ -63,8 +63,9 @@ files from its cache by hand.
 - A path is matched as text, so user names, `%LOCALAPPDATA%`, `~` and `/home/...` all work.
 - A part of a known folder gets **no verdict**. An unknown folder gets "I don't know this one", its newest file
   date and file types, and a ready template for adding it.
-- Reading only: names, sizes and dates. No file is opened, links and junctions are not followed, and a test
-  watches Python's audit events to prove that nothing is written, renamed or removed.
+- Reading only: names, sizes and dates. No file in your folders is opened, links and junctions found inside
+  them are not followed, and a test watches Python's audit events to prove that nothing is written, renamed or
+  removed. (Python itself may cache its compiled code next to whatfolder's own sources.)
 
 ## Limits
 

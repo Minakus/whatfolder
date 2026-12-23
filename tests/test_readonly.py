@@ -41,6 +41,8 @@ def home(tmp_path, monkeypatch):
     monkeypatch.setenv("USERPROFILE", str(root))
     monkeypatch.setenv("LOCALAPPDATA", str(root / "AppData" / "Local"))
     monkeypatch.setenv("APPDATA", str(root / "AppData" / "Roaming"))
+    for name in ("WINDIR", "PROGRAMDATA", "PROGRAMFILES", "PROGRAMFILES(X86)", "TEMP"):
+        monkeypatch.setenv(name, str(root / "system" / name))
     return root
 
 

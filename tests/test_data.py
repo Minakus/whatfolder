@@ -32,6 +32,17 @@ def test_no_path_belongs_to_two_records():
     assert [key for key, count in seen.items() if count > 1] == []
 
 
+def test_no_folder_is_lighter_than_something_inside_it():
+    weight = {"rebuilds itself": 1, "you lose settings": 2, "you lose data": 3, "do not touch": 3}
+    paths = [(system, normalize(pattern).lower(), entry) for entry in ENTRIES
+             for system, patterns in entry["paths"].items() for pattern in patterns]
+    wrong = [(outer["id"], inner["id"]) for system, parent, outer in paths
+             for other, child, inner in paths
+             if system == other and child.startswith(parent + "/")
+             and 0 < weight.get(outer["verdict"], 0) < weight.get(inner["verdict"], 0)]
+    assert wrong == []
+
+
 def test_good_record_passes():
     assert kb.problems(GOOD, "a") == []
 
@@ -41,6 +52,7 @@ def test_good_record_passes():
     {"checked": "yesterday"}, {"paths": {"bsd": ["~/x"]}}, {"paths": {"linux": []}},
     {"if_deleted": "It is safe to delete."}, {"holds": "Safely removed files"},
     {"quote": "word " * 16}, {"surprise": 1}, {"verdict": "not verified"},
+    {"source": 7}, {"paths": ["~/a"]}, {"paths": {"linux": [1]}}, {"holds": ["x"]},
 ])
 def test_bad_record_is_rejected(change):
     assert kb.problems({**GOOD, **change}, "a")

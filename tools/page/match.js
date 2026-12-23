@@ -10,21 +10,35 @@ const VARIABLES = {
 const VARIABLE = /^(?:%([^%/]+)%|\$env:(\w+)|\$\{(\w+)\}|\$(\w+))(?=\/|$)/i;
 const HOME = /^(?:[a-z]:\/users\/[^/]+|\/users\/[^/]+|(?:\/var)?\/home\/[^/]+|\/root)(?=\/|$)/i;
 
+// Heavier verdicts win ties.
+const WEIGHT = { "rebuilds itself": 1, "you lose settings": 2, "you lose data": 3, "do not touch": 4 };
+
+// Resolve "." and ".." without touching the disk.
+function collapse(path) {
+  const kept = [];
+  for (const part of path.split("/")) {
+    if (part === ".." && kept.length > 1 && !["..", "~"].includes(kept[kept.length - 1])) kept.pop();
+    else if (part !== ".") kept.push(part);
+  }
+  return kept.join("/");
+}
+
 function normalize(path) {
-  path = path.trim().replace(/^["']+|["']+$/g, "").trim().replace(/\\/g, "/").replace(/\/{2,}/g, "/");
+  path = path.trim().replace(/^["']+|["']+$/g, "").trim().replace(/\\/g, "/");
+  path = path.replace(/^\/\/[?.]\//, "").replace(/\/{2,}/g, "/");
   const found = path.match(VARIABLE);
   if (found) {
     const name = found.slice(1).find(Boolean).toLowerCase();
     if (Object.hasOwn(VARIABLES, name)) path = VARIABLES[name] + path.slice(found[0].length);
   }
-  path = path.replace(HOME, "~").replace(/^[a-z]:/i, "C:");
+  path = collapse(path.replace(HOME, "~").replace(/^[a-z]:/i, "C:"));
   return path.replace(/\/+$/, "") || "/";
 }
 
 function same(part, pattern, fold) {
   if (fold) { part = part.toLowerCase(); pattern = pattern.toLowerCase(); }
   const escaped = pattern.split("*").map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  return new RegExp("^" + escaped.join(".*") + "$").test(part);
+  return new RegExp("^" + escaped.join(".*") + "$", "s").test(part);
 }
 
 function compare(parts, pattern, fold) {
@@ -45,7 +59,8 @@ function compare(parts, pattern, fold) {
   return null;
 }
 
-const higher = (a, b) => (a[0] - b[0] || a[1] - b[1] || a[2] - b[2]) > 0;
+const weight = (entry) => WEIGHT[entry.verdict] || 0;
+const higher = ([a, x], [b, y]) => (a[0] - b[0] || a[1] - b[1] || a[2] - b[2] || weight(x) - weight(y)) > 0;
 
 function lookup(path, entries) {
   const parts = normalize(path).split("/");
@@ -58,7 +73,7 @@ function lookup(path, entries) {
       }
     }
   }
-  const best = (matches) => matches.reduce((top, item) => (higher(item[0], top[0]) ? item : top));
+  const best = (matches) => matches.reduce((top, item) => (higher(item, top) ? item : top));
   if (found.exact.length) {
     const [score, entry] = best(found.exact);
     // A generic "**/" pattern must not speak over a specific or untouchable folder around it.

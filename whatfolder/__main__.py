@@ -6,7 +6,7 @@ import os
 import sys
 
 from . import __version__, kb, report
-from .match import lookup
+from .match import VARIABLE, lookup
 from .measure import human, is_link, measure
 from .scan import scan, system_name
 
@@ -19,7 +19,9 @@ def explain(path, entries, as_json):
         shown = local
     else:
         shown = path
-    kind, found = lookup(shown, entries)
+    # "%LOCALAPPDATA%\\x" means that place even where the folder has been redirected.
+    named = VARIABLE.match(path) or path.startswith("~")
+    kind, found = lookup(path if named else shown, entries)
     linked = there and is_link(local)
     stats = measure(local) if there and not linked else None
     if as_json:
