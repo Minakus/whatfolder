@@ -1,0 +1,49 @@
+# Author: Minakus
+"""Find the known folders that exist on this computer and size them."""
+import glob
+import os
+import re
+import sys
+
+from .measure import is_link, measure
+
+
+def system_name():
+    return {"win32": "windows", "darwin": "macos"}.get(sys.platform, "linux")
+
+
+def expand(pattern, env=None):
+    """Turn a record pattern into a local glob, or None if it cannot be located."""
+    env = {key.upper(): value for key, value in (env or os.environ).items()}
+    if pattern.startswith("**"):
+        return None
+    missing = []
+
+    def value(found):
+        name = found.group(1).upper()
+        if name not in env:
+            missing.append(name)
+        return glob.escape(env.get(name, ""))
+
+    pattern = re.sub(r"%([^%]+)%", value, pattern)
+    if pattern.startswith("~"):
+        pattern = glob.escape(os.path.expanduser("~")) + pattern[1:]
+    if missing:
+        return None
+    return os.path.normpath(pattern)
+
+
+def scan(entries, system=None):
+    """Yield (record, path, stats or None when the folder itself is a link)."""
+    system = system or system_name()
+    seen = set()
+    for entry in entries:
+        for pattern in entry["paths"].get(system, []):
+            local = expand(pattern)
+            if not local:
+                continue
+            for path in sorted(glob.glob(local)):
+                if path in seen or not os.path.isdir(path):
+                    continue
+                seen.add(path)
+                yield entry, path, None if is_link(path) else measure(path)

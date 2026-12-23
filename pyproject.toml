@@ -1,0 +1,29 @@
+# Author: Minakus
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whatfolder"
+dynamic = ["version"]
+description = "What is this folder, and what happens if I delete it? Read-only, with sources."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Minakus" }]
+
+[project.scripts]
+whatfolder = "whatfolder.__main__:main"
+
+[tool.setuptools]
+packages = ["whatfolder"]
+
+[tool.setuptools.package-data]
+whatfolder = ["data/*.json"]
+
+[tool.setuptools.dynamic]
+version = { attr = "whatfolder.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
