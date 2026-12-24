@@ -41,6 +41,9 @@ python -m whatfolder ~/.cache                     # several things in one folder
 python -m whatfolder --scan --json                # for scripts
 ```
 
+Put a path in quotes, above all when it contains spaces. In JSON, a folder reached through a link has
+`"link": true` and no size (`"bytes": null` in a scan, `"stats": null` for one folder).
+
 ## The answers
 
 | verdict | meaning |
@@ -59,11 +62,13 @@ files from its cache by hand.
 
 - **One folder, one file** in `whatfolder/data/`: paths, what it holds, consequence, clean command, the vendor's
   page, a quote of up to 15 words from it, and the date it was checked.
-- `python tools/check_sources.py` opens every source again and fails if the quoted words are gone. The quote shows
+- `python tools/check_sources.py` opens every source again and fails if the page or the quoted words are gone. A page
+  that does not answer is tried again, then reported as `NOT REACHED`, not as a failed source. The quote shows
   that the page is real and says what was quoted; the plain-English summary is still a human reading of it.
 - A path is matched as text, so user names, `%LOCALAPPDATA%`, `~` and `/home/...` all work.
 - A part of a known folder gets **no verdict**. An unknown folder gets "I don't know this one", its newest file
-  date and file types, and a ready template for adding it.
+  date and file types, and a ready template for adding it. The template's system is read from the path; when the path
+  does not tell (`~/.thing`), it is the system you are on, so check it.
 - Reading only: names, sizes and dates. No file in your folders is opened, links and junctions found inside
   them are not followed, `--scan` does not measure a folder it could only reach through a link, and a test watches Python's audit events to prove that nothing is written, renamed or
   removed. (Python itself may cache its compiled code next to whatfolder's own sources.)
@@ -75,7 +80,11 @@ files from its cache by hand.
   it will not find it.
 - Sizes are file lengths. Hard links (uv, pnpm, WinSxS) are counted more than once, so the space you get back
   can be much smaller.
-- Large folders take time: a scan of a well-used disk can take half a minute or more.
+- Large folders take time: a scan of a well-used disk can take half a minute, and several minutes the first time.
+  The folder being measured is named meanwhile (on stderr), and the table comes at the end. For a single folder the
+  answer comes first and its size later; Ctrl+C stops the measuring. `--json` prints only when everything is measured.
+- On Windows, output sent to a file or a pipe is UTF-8. Windows PowerShell 5.1 can still garble non-English letters
+  when it reads that output with an older console code page; `--json` is plain ASCII and survives.
 - Some consequences are inferred from the vendor page rather than stated there word for word. If you find one
   that is wrong, please open an issue; it is the most important kind.
 - Keep a backup. This explains folders; it does not guarantee your particular setup.

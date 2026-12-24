@@ -43,8 +43,11 @@ def linked(path):
     return False
 
 
-def scan(entries, system=None):
-    """Yield (record, path, stats or None when the folder is reached through a link)."""
+def scan(entries, system=None, tell=lambda entry: None):
+    """Yield (record, path, stats or None when the folder is reached through a link).
+
+    tell(record) is called before each folder is measured, which can take a minute.
+    """
     system = system or system_name()
     seen = set()
     for entry in entries:
@@ -56,4 +59,8 @@ def scan(entries, system=None):
                 if path in seen or not os.path.isdir(path):
                     continue
                 seen.add(path)
-                yield entry, path, None if linked(path) else measure(path)
+                if linked(path):
+                    yield entry, path, None
+                else:
+                    tell(entry)
+                    yield entry, path, measure(path)
