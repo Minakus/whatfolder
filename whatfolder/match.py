@@ -40,18 +40,47 @@ def _collapse(path):
     return "/".join(kept)
 
 
-def normalize(path):
+def _clean(path):
+    """Without quotes and long-path prefix, and with single forward slashes."""
     path = path.strip().strip("\"'").strip().replace("\\", "/")
     path = re.sub(r"^//[?.]/", "", path)  # \\?\C:\ long-path prefix
-    path = re.sub(r"/{2,}", "/", path)
+    return re.sub(r"/{2,}", "/", path)
+
+
+def _place(path):
+    """(usual place, end of the variable) if a cleaned path starts with a known variable."""
     found = VARIABLE.match(path)
-    if found:
-        name = next(group for group in found.groups() if group).lower()
-        if name in VARIABLES:
-            path = VARIABLES[name] + path[found.end():]
+    name = found and next(group for group in found.groups() if group).lower()
+    return (VARIABLES[name], found.end()) if name in VARIABLES else None
+
+
+def names_a_place(path):
+    """True if the path is spelled with ~ or a variable that stands for a well-known place."""
+    path = _clean(path)
+    return path == "~" or path.startswith("~/") or _place(path) is not None
+
+
+def normalize(path):
+    path = _clean(path)
+    place = _place(path)
+    if place:
+        path = place[0] + path[place[1]:]
     path = HOME.sub("~", path)
     path = _collapse(re.sub(r"^[a-z]:", "C:", path, flags=re.I))  # any drive letter
     return path.rstrip("/") or "/"
+
+
+def system_of(path, own):
+    """The system a path belongs to, or `own` (the reader's) when the path does not tell."""
+    typed, usual = path.strip().strip("\"'").strip(), normalize(path)
+    if re.match(r"[a-z]:|%|\$env:|[^/]*\\", typed, re.I) or re.match(r"C:|~/AppData(/|$)", usual, re.I):
+        return "windows"
+    if re.match(r"(/var)?/home/|/root(/|$)|\$\{?XDG_", typed, re.I):
+        return "linux"
+    if (re.match(r"/(Users|Library|Applications|System|Volumes|private|opt/homebrew)(/|$)", typed)
+            or re.match(r"~/Library(/|$)", usual)):
+        return "macos"
+    return "linux" if typed.startswith("/") and own == "windows" else own
 
 
 def _same(part, pattern, fold):

@@ -2,7 +2,7 @@
 """Pattern matching for Windows, macOS and Linux paths."""
 import pytest
 
-from whatfolder.match import lookup, normalize
+from whatfolder.match import lookup, normalize, system_of
 
 
 def entry(name, verdict="rebuilds itself", **paths):
@@ -66,6 +66,32 @@ def test_lookup(path, kind, ids):
 def test_heavier_verdict_wins_a_tie():
     records = [entry("light", windows=["C:/App/*"]), entry("heavy", "you lose data", windows=["C:/App/P*"])]
     assert lookup("C:/App/P1", records)[1][0]["id"] == "heavy"
+
+
+# (path, system the path belongs to; "own" when only the reader's computer can tell).
+SYSTEMS = [
+    (r"C:\Users\Sam\Mystery\folder", "windows"), ("d:/games/x", "windows"), (r"~\Mystery", "windows"),
+    (r"%NOPE%\x", "windows"), ("%LOCALAPPDATA%/x", "windows"), (r"$env:APPDATA\x", "windows"),
+    (r"\\server\share\x", "windows"), ("~/AppData/Local/x", "windows"), ("/home/a/AppData/Local/x", "windows"),
+    ("/Users/anna/Library/Thing", "macos"), ("/Users/anna/code", "macos"), ("~/Library/Thing", "macos"),
+    ("$HOME/Library/Thing", "macos"), ("/Applications/X.app", "macos"), ("/opt/homebrew/x", "macos"),
+    ("/home/sam/Library/x", "linux"), ("/home/sam/a\\ b", "linux"), ("/root/x", "linux"),
+    ("${XDG_DATA_HOME}/x", "linux"), ('"$XDG_CACHE_HOME/x"', "linux"),
+    ("~/.thing", "own"), ("$HOME/.thing", "own"), ("~/Libraryx", "own"), ("thing", "own"), ("", "own"),
+    ("/usr/lib/x", "own posix"), ("/", "own posix"),
+]
+
+
+def expected_system(answer, own):
+    if answer == "own posix":  # never a Windows path, whatever the reader uses
+        return "linux" if own == "windows" else own
+    return own if answer == "own" else answer
+
+
+@pytest.mark.parametrize("own", ["windows", "macos", "linux"])
+@pytest.mark.parametrize("path,answer", SYSTEMS)
+def test_system_of(path, answer, own):
+    assert system_of(path, own) == expected_system(answer, own)
 
 
 def test_user_name_is_removed():

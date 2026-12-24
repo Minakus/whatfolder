@@ -53,11 +53,12 @@ function unknown(path, label) {
       break;
     }
   }
-  const system = /^(%|C:)/i.test(portable) ? "windows" : portable.startsWith("~/Library") ? "macos" : "linux";
+  const own = /Windows|Mac/.exec(navigator.userAgent);
+  const system = systemOf(path, own ? { Windows: "windows", Mac: "macos" }[own[0]] : "linux");
   const skeleton = { id: "program-thing", program: "", title: "", paths: { [system]: [portable] },
     holds: "", verdict: "not verified", checked: new Date().toISOString().slice(0, 10) };
   label.append(el("h2", "I don’t know this one"), band("not verified", "no answer"));
-  label.append(row("What you can do", "Do not delete it on a guess. Check the newest file dates and file types. If you find out what it is, add it: one file, one pull request. Remove private names first."));
+  label.append(row("What you can do", "Do not delete it on a guess. Check the newest file dates and file types. If you find out what it is, add it: one file, one pull request. First check the system below and remove private names."));
   label.append(el("pre", JSON.stringify(skeleton, null, 2)));
 }
 

@@ -35,6 +35,17 @@ function normalize(path) {
   return path.replace(/\/+$/, "") || "/";
 }
 
+// The system a path belongs to, or own (the reader's) when the path does not tell.
+function systemOf(path, own) {
+  const typed = path.trim().replace(/^["']+|["']+$/g, "").trim();
+  const usual = normalize(path);
+  if (/^(?:[a-z]:|%|\$env:|[^/]*\\)/i.test(typed) || /^(?:C:|~\/AppData(?:\/|$))/i.test(usual)) return "windows";
+  if (/^(?:(?:\/var)?\/home\/|\/root(?:\/|$)|\$\{?XDG_)/i.test(typed)) return "linux";
+  if (/^\/(?:Users|Library|Applications|System|Volumes|private|opt\/homebrew)(?:\/|$)/.test(typed)
+    || /^~\/Library(?:\/|$)/.test(usual)) return "macos";
+  return typed.startsWith("/") && own === "windows" ? "linux" : own;
+}
+
 function same(part, pattern, fold) {
   if (fold) { part = part.toLowerCase(); pattern = pattern.toLowerCase(); }
   const escaped = pattern.split("*").map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
@@ -86,4 +97,4 @@ function lookup(path, entries) {
   return unique.length ? ["contains", unique] : ["unknown", []];
 }
 
-if (typeof module !== "undefined") module.exports = { normalize, lookup };
+if (typeof module !== "undefined") module.exports = { normalize, lookup, systemOf };

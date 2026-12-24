@@ -4,7 +4,7 @@ import json
 import textwrap
 import time
 
-from .match import normalize
+from .match import normalize, system_of
 from .measure import human
 
 HEADLINE = {
@@ -60,10 +60,11 @@ def portable(path):
 
 
 def template(path, system):
-    skeleton = {"id": "program-thing", "program": "", "title": "", "paths": {system: [portable(path)]},
+    skeleton = {"id": "program-thing", "program": "", "title": "",
+                "paths": {system_of(path, system): [portable(path)]},
                 "holds": "", "verdict": "not verified", "checked": time.strftime("%Y-%m-%d")}
     return ("  Know what it is? Add one file, whatfolder/data/program-thing.json\n"
-            "  (check the path below for private names first):\n\n"
+            "  (first check the system below, and the path for private names):\n\n"
             + textwrap.indent(json.dumps(skeleton, indent=2), "    "))
 
 
