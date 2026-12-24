@@ -3,11 +3,16 @@
 
     python tools/check_sources.py [id ...]
 
-Needs the network; only reads. A record that fails must be fixed or set to "not verified".
+Needs the network; only reads. A record that says FAIL must be fixed or set to "not verified".
+NOT REACHED (no network, too many requests, server trouble) says nothing about the record: run it again.
+Exit code: 0 all confirmed, 1 a source failed or an id cannot be checked, 2 only unreached pages.
 """
 import html
+import http.client
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -38,26 +43,42 @@ def fetch(url):
 
 
 def check(entry):
+    """("ok" | "FAIL" | "NOT REACHED", why)."""
     try:
         raw = fetch(entry["source"])
-    except OSError as error:
-        return f"cannot open source: {error}"
+    except (OSError, http.client.HTTPException) as error:
+        gone = isinstance(error, urllib.error.HTTPError) and error.code in (404, 410)
+        return "FAIL" if gone else "NOT REACHED", f"cannot open source: {error}"
     # Markdown sources keep <placeholders>, so try the raw text too.
     wanted = squash(entry["quote"])
     if wanted in squash(page_text(raw)) or wanted in squash(raw):
-        return ""
-    return "quote not found on the page"
+        return "ok", ""
+    return "FAIL", "quote not found on the page"
 
 
 def main(ids):
-    entries = [e for e in kb.load() if e["verdict"] != "not verified" and (not ids or e["id"] in ids)]
-    with ThreadPoolExecutor(8) as pool:
-        results = list(pool.map(check, entries))
-    failed = [(e["id"], why) for e, why in zip(entries, results) if why]
-    for name, why in failed:
-        print(f"FAIL {name}: {why}")
-    print(f"{len(entries) - len(failed)}/{len(entries)} sources confirmed")
-    return 1 if failed or (ids and len(entries) != len(ids)) else 0
+    records = [entry for entry in kb.load() if not ids or entry["id"] in ids]
+    entries = [entry for entry in records if entry["verdict"] != "not verified"]
+    unknown = sorted(set(ids) - {entry["id"] for entry in entries})
+    for name in unknown:
+        known = any(entry["id"] == name for entry in records)
+        print(f"{name}: {'not verified, so it has no source to check' if known else 'no such record'}")
+    results, waiting = {}, entries
+    for pause in (0, 5, 20):
+        if not waiting:
+            break
+        if pause:
+            print(f"{len(waiting)} pages not reached, trying again in {pause} s", file=sys.stderr, flush=True)
+            time.sleep(pause)
+        with ThreadPoolExecutor(8) as pool:
+            results.update(zip([entry["id"] for entry in waiting], pool.map(check, waiting)))
+        waiting = [entry for entry in waiting if results[entry["id"]][0] == "NOT REACHED"]
+    for name, (state, why) in results.items():
+        if state != "ok":
+            print(f"{state} {name}: {why}")
+    states = [state for state, _ in results.values()]
+    print(f"{states.count('ok')}/{len(entries)} sources confirmed")
+    return 1 if unknown or "FAIL" in states else 2 if waiting else 0
 
 
 if __name__ == "__main__":

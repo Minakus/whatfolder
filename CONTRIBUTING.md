@@ -34,6 +34,9 @@ python tools/build_page.py
 python -m pytest -q
 ```
 
+`FAIL` from the first command means the page or the quoted words are gone. `NOT REACHED` means the page did not
+answer: run it again later.
+
 ## Rules
 
 - **The source is the vendor's own documentation or source code.** No blogs, forums or cleaning-tool databases.
